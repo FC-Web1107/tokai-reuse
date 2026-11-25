@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FadeIn } from "@/components/ui/fade-in";
+import { asset } from "@/lib/utils";
 
 /*
   リファレンス用サンプルセクション（ファーストビュー）
@@ -14,7 +15,7 @@ export function FvSection() {
       {/* メインビジュアル（PC / SP 切り替え。実案件では public/main/fv/ の画像に差し替える） */}
       <div className="col-start-1 row-start-1">
         <Image
-          src="/no-image.png"
+          src={asset("/no-image.png")}
           alt="画像準備中"
           width={1280}
           height={720}
@@ -22,7 +23,7 @@ export function FvSection() {
           fetchPriority="high"
         />
         <Image
-          src="/no-image.png"
+          src={asset("/no-image.png")}
           alt="画像準備中"
           width={390}
           height={560}

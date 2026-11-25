@@ -1,0 +1,7 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# 正規 URL は https://www.tokai-reuse.jp/（www あり）。www なし・http はすべてここへそろえる
+RewriteCond %{HTTP_HOST} !^www\.tokai-reuse\.jp$ [NC,OR]
+RewriteCond %{HTTPS} !on
+RewriteRule ^(.*)$ https://www.tokai-reuse.jp%{REQUEST_URI} [R=301,L]
+</IfModule>

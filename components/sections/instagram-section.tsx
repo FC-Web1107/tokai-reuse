@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { FadeIn } from "@/components/ui/fade-in";
 import { useInstagramFeed } from "@/lib/use-instagram-feed";
+import { asset } from "@/lib/utils";
 
 /*
   リファレンス用サンプルセクション（Instagram 連携）
@@ -76,7 +77,7 @@ export function InstagramSection() {
                   className="block transition-opacity hover:opacity-80"
                 >
                   <Image
-                    src={post.media_type === "VIDEO" ? post.thumbnail_url ?? post.media_url : post.media_url}
+                    src={asset(post.media_type === "VIDEO" ? post.thumbnail_url ?? post.media_url : post.media_url)}
                     alt="Instagramの投稿を見る"
                     width={400}
                     height={400}

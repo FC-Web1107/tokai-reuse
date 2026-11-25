@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { FadeIn } from "@/components/ui/fade-in";
+import { asset } from "@/lib/utils";
 
 /*
   リファレンス用サンプルセクション（特徴）
@@ -81,7 +82,7 @@ export function FeatureSection() {
             >
               {/* カード画像 */}
               <Image
-                src={feature.image}
+                src={asset(feature.image)}
                 alt={feature.alt}
                 width={1280}
                 height={720}
