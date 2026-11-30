@@ -1,0 +1,66 @@
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
+
+/*
+  ボタン型のリンク（サイト内リンク・ページ内アンカー用）
+  - variant：ボタンの色
+    gold         : ゴールド（FVのメインボタン）
+    navy         : 濃紺（相談ボタン）
+    outlineLight : 白の枠線（濃い背景・写真背景の上）
+    outlineDark  : 濃紺の枠線（明るい背景の上）
+  - size：左右余白の違い
+    regular : 標準
+    wide    : 横に広い（相談の帯）
+*/
+
+const variantClasses = {
+  gold: "border-gold bg-gold text-ink hover:opacity-85",
+  navy: "border-navy-light bg-navy-light text-white hover:opacity-85",
+  outlineLight: "border-white/70 text-white hover:bg-white hover:text-navy",
+  outlineDark: "border-ink text-ink hover:bg-ink hover:text-white",
+} as const;
+
+const sizeClasses = {
+  regular: "[--px:26]",
+  wide: "[--px:42]",
+} as const;
+
+type ButtonLinkProps = {
+  href: string;
+  children: ReactNode;
+  variant: keyof typeof variantClasses;
+  size?: keyof typeof sizeClasses;
+  className?: string;
+};
+
+export function ButtonLink({
+  href,
+  children,
+  variant,
+  size = "regular",
+  className,
+}: ButtonLinkProps) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        `
+          [--py:16] [--fs:13]
+          inline-flex items-center justify-center
+          px-[calc(var(--px)*var(--space-unit))]
+          py-[calc(var(--py)*var(--space-unit))]
+          border
+          text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
+          leading-[1.5] tracking-[0.1em]
+          transition duration-300
+        `,
+        sizeClasses[size],
+        variantClasses[variant],
+        className,
+      )}
+    >
+      {children}
+    </Link>
+  );
+}
