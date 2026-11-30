@@ -8,6 +8,7 @@ import "swiper/css";
 import { FadeIn } from "@/components/ui/fade-in";
 import { SectionLabel } from "@/components/ui/section-label";
 import { useDesignSpacePx } from "@/lib/use-design-scale";
+import { asset } from "@/lib/utils";
 
 /*
   取扱品目（FIND YOUR ITEMS）
@@ -199,7 +200,7 @@ export function ItemsSection() {
                 <article className="flex h-full flex-col bg-white">
                   {/* カード画像 */}
                   <Image
-                    src={item.image}
+                    src={asset(item.image)}
                     alt={item.alt}
                     width={960}
                     height={717}

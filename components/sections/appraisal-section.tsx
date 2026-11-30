@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { FadeIn } from "@/components/ui/fade-in";
 import { SectionLabel } from "@/components/ui/section-label";
+import { asset } from "@/lib/utils";
 
 /*
   CARE IN EVERY DETAIL（お品物にも、その想いにも、誠実に。）
@@ -58,7 +59,7 @@ export function AppraisalSection() {
             >
               {/* 元サイトの写真（縦長）を 5:4 の枠に合わせて、顔と時計が入る位置で切り抜く */}
               <Image
-                src="/main/appraisal/appraisal-image.webp"
+                src={asset("/main/appraisal/appraisal-image.webp")}
                 alt="査定担当の松本が白い手袋で腕時計を丁寧に査定している様子"
                 width={1065}
                 height={1477}
@@ -103,7 +104,7 @@ export function AppraisalSection() {
                 </div>
                 {/* ロゴマーク（装飾のため alt は空） */}
                 <Image
-                  src="/common/logo-mark.webp"
+                  src={asset("/common/logo-mark.webp")}
                   alt=""
                   width={320}
                   height={244}

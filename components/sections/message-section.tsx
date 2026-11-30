@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FadeIn } from "@/components/ui/fade-in";
 import { SectionLabel } from "@/components/ui/section-label";
+import { asset } from "@/lib/utils";
 
 /*
   代表挨拶（A MESSAGE FROM US）
@@ -60,7 +61,7 @@ export function MessageSection() {
               "
             >
               <Image
-                src="/main/message/representative-image.webp"
+                src={asset("/main/message/representative-image.webp")}
                 alt="東海プレミアムリユース代表 松本由香里"
                 width={720}
                 height={960}

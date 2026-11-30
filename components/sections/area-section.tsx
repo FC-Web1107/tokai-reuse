@@ -2,6 +2,7 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { FadeIn } from "@/components/ui/fade-in";
 import { ScrollFadeOverlay } from "@/components/ui/scroll-fade-overlay";
 import { SectionLabel } from "@/components/ui/section-label";
+import { asset } from "@/lib/utils";
 
 /*
   対応エリア（SERVICE AREA）
@@ -19,12 +20,12 @@ const prefectures = ["愛知県", "岐阜県", "三重県"];
 
 export function AreaSection() {
   return (
-    <section
+    <section style={{ backgroundImage: `url('${asset("/main/area/area-night-view.webp")}')` }}
       id="area"
       className="
         grid w-full
         bg-navy bg-cover bg-center bg-fixed
-        [background-image:url('/main/area/area-night-view.webp')]
+        
         motion-reduce:bg-scroll
       "
     >

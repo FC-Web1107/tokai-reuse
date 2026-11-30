@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { FadeIn } from "@/components/ui/fade-in";
+import { asset } from "@/lib/utils";
 
 /*
   会社情報（屋号・所在地など）と「個人情報の取り扱いについて」
@@ -60,7 +61,7 @@ export function CompanySection() {
           {/* ロゴ・屋号 */}
           <FadeIn className="flex min-w-0 flex-col items-start">
             <Image
-              src="/common/logo-mark.webp"
+              src={asset("/common/logo-mark.webp")}
               alt=""
               width={320}
               height={244}

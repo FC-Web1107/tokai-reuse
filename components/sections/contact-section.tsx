@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FadeIn } from "@/components/ui/fade-in";
 import { SectionLabel } from "@/components/ui/section-label";
+import { asset } from "@/lib/utils";
 
 /*
   お問い合わせ（LET'S START WITH A CONVERSATION）
@@ -142,7 +143,7 @@ export function ContactSection() {
             "
           >
             <Image
-              src="/common/line-icon-white.svg"
+              src={asset("/common/line-icon-white.svg")}
               alt=""
               width={40}
               height={40}
@@ -161,7 +162,7 @@ export function ContactSection() {
           {/* TODO: Instagramのリンク先が決まったら <a> に変更する */}
           <div className="flex shrink-0 flex-col items-center">
             <Image
-              src="/common/instagram-icon.png"
+              src={asset("/common/instagram-icon.png")}
               alt=""
               width={200}
               height={200}

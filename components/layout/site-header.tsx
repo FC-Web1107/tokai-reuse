@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { asset } from "@/lib/utils";
 
 /*
   ヘッダー＋お知らせ帯
@@ -62,7 +63,7 @@ export function SiteHeader() {
           >
             {/* ロゴマーク（社名は右のテキストで示すため alt は空） */}
             <Image
-              src="/common/logo-mark.webp"
+              src={asset("/common/logo-mark.webp")}
               alt=""
               width={320}
               height={244}

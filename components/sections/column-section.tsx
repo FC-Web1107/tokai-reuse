@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { FadeIn } from "@/components/ui/fade-in";
 import { SectionLabel } from "@/components/ui/section-label";
+import { asset } from "@/lib/utils";
 
 /*
   お役立ちコラム（JOURNAL / USEFUL GUIDES）
@@ -131,7 +132,7 @@ export function ColumnSection() {
               {/* カード画像 */}
               <div className="overflow-hidden">
                 <Image
-                  src={column.image}
+                  src={asset(column.image)}
                   alt={column.alt}
                   width={960}
                   height={717}
