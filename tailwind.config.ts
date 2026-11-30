@@ -16,8 +16,44 @@ const config = {
           "Yu Gothic",
           "sans-serif",
         ],
+        // 見出し用の明朝体
+        serif: [
+          "var(--font-noto-serif-jp)",
+          "Hiragino Mincho ProN",
+          "Yu Mincho",
+          "serif",
+        ],
+        // 番号・「Q」などの欧文数字用
+        numeral: ["var(--font-cormorant-garamond)", "var(--font-noto-serif-jp)", "serif"],
       },
       colors: {
+        /*
+          案件カラー（デザイン画像からの推定値。Figma受領後に差し替える）
+          - navy       : 濃紺の背景（FV・取扱品目など）
+          - navy-light : 濃紺のボタン
+          - ink        : 見出し・強調テキスト
+          - copy       : 本文のグレー（背景とのコントラスト確保のため、画像の見た目よりわずかに濃くしている）
+          - gold       : ボタン・装飾のゴールド
+          - gold-dark  : 明るい背景上のゴールド文字
+          - gold-light : 写真背景（お問い合わせ）上のゴールド文字
+          - cream / beige / sand : 背景のベージュ系
+          - rule       : 罫線
+        */
+        navy: {
+          DEFAULT: "#142434",
+          light: "#1d2e40",
+        },
+        ink: "#1f2b38",
+        copy: "#6e7174",
+        gold: {
+          DEFAULT: "#b29b69",
+          dark: "#9a8455",
+          light: "#d9bd83",
+        },
+        cream: "#f7f6f1",
+        beige: "#eeeadf",
+        sand: "#f4f1ea",
+        rule: "#dddcd7",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
