@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /*
-  ボタン型のリンク（サイト内リンク・ページ内アンカー用）
+  ボタン型のリンク
+  - サイト内リンク・ページ内アンカーは Link、tel: / mailto: / 外部URLは <a> で出力する
   - variant：ボタンの色
     gold         : ゴールド（FVのメインボタン）
     navy         : 濃紺（相談ボタン）
@@ -41,25 +42,42 @@ export function ButtonLink({
   size = "regular",
   className,
 }: ButtonLinkProps) {
+  const classes = cn(
+    `
+      [--py:16] [--fs:13]
+      inline-flex items-center justify-center
+      px-[calc(var(--px)*var(--space-unit))]
+      py-[calc(var(--py)*var(--space-unit))]
+      border
+      text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
+      leading-[1.5] tracking-[0.1em]
+      transition duration-300
+    `,
+    sizeClasses[size],
+    variantClasses[variant],
+    className,
+  );
+
+  // 外部サイト（Instagramなど）は別タブで開く
+  if (/^https?:/.test(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={classes}>
+        {children}
+      </a>
+    );
+  }
+
+  // 電話・メール
+  if (/^(tel:|mailto:)/.test(href)) {
+    return (
+      <a href={href} className={classes}>
+        {children}
+      </a>
+    );
+  }
+
   return (
-    <Link
-      href={href}
-      className={cn(
-        `
-          [--py:16] [--fs:13]
-          inline-flex items-center justify-center
-          px-[calc(var(--px)*var(--space-unit))]
-          py-[calc(var(--py)*var(--space-unit))]
-          border
-          text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-          leading-[1.5] tracking-[0.1em]
-          transition duration-300
-        `,
-        sizeClasses[size],
-        variantClasses[variant],
-        className,
-      )}
-    >
+    <Link href={href} className={classes}>
       {children}
     </Link>
   );
