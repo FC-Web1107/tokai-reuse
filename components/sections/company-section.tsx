@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { FadeIn } from "@/components/ui/fade-in";
+import { KeepTail, PhraseText, Phrases } from "@/components/ui/phrase-text";
 import { asset } from "@/lib/utils";
 
 /*
@@ -19,15 +20,16 @@ type CompanyInfo = {
 const companyInfo: CompanyInfo[] = [
   { label: "屋号", lines: ["東海プレミアムリユース"] },
   { label: "代表", lines: ["松本 由香里"] },
-  { label: "所在地", lines: ["〒494-0012", "愛知県一宮市明地須賀148-3"] },
+  // 郵便番号は日本郵便の郵便番号検索で確認（一宮市本町＝491-0859）
+  { label: "所在地", lines: ["〒491-0859", "愛知県一宮市本町三丁目8-6-101"] },
   { label: "電話番号", lines: ["0586-50-2840"], href: "tel:0586502840" },
   { label: "メール", lines: ["info@tokai-reuse.jp"], href: "mailto:info@tokai-reuse.jp" },
-  {
-    label: "古物商許可",
-    lines: ["許可番号は取得・確認後に掲載します。"],
-    note: "現在は開業準備・事前相談のご案内です。",
-  },
+  // TODO: 受付時間・定休日はクライアント確認用の文案。確定したら差し替える
+  { label: "受付時間", lines: ["9:00〜18:00"] },
+  { label: "定休日", lines: ["不定休"] },
+  { label: "古物商許可", lines: ["愛知県公安委員会", "第542632615600号"] },
   { label: "ご利用方法", lines: ["ご予約制の出張買取"] },
+  { label: "対応エリア", lines: ["愛知・岐阜・三重を中心に全国対応可"] },
 ];
 
 export function CompanySection() {
@@ -91,10 +93,10 @@ export function CompanySection() {
                 md:[--fs:13] md:[--top:20]
                 mt-[calc(var(--top)*var(--space-unit))]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                leading-[2] text-copy text-pretty [word-break:auto-phrase]
+                leading-[2] text-copy [word-break:auto-phrase]
               "
             >
-              お品物の価値と、お客様の想いを大切に。東海3県を中心に全国対応可。
+              <Phrases items={["お品物の価値と、", "お客様の想いを大切に。", "東海3県を中心に全国対応可。"]} />
             </p>
           </FadeIn>
 
@@ -141,7 +143,7 @@ export function CompanySection() {
                   ) : (
                     info.lines.map((line) => (
                       <span key={line} className="block">
-                        {line}
+                        <PhraseText text={line} />
                       </span>
                     ))
                   )}
@@ -202,7 +204,7 @@ export function CompanySection() {
                 leading-[2.1] text-copy
               "
             >
-              お問い合わせでお預かりする個人情報は、ご相談への回答、予約・取引への対応、法令に基づく記録のために利用し、適切に管理します。法令に基づく場合等を除き、ご本人の同意なく第三者へ提供しません。個人情報に関するお問い合わせは、上記の連絡先へお願いいたします。
+              <KeepTail text="お問い合わせでお預かりする個人情報は、ご相談への回答、予約・取引への対応、法令に基づく記録のために利用し、適切に管理します。法令に基づく場合等を除き、ご本人の同意なく第三者へ提供しません。個人情報に関するお問い合わせは、上記の連絡先へお願いいたします。" />
             </p>
           </details>
         </FadeIn>

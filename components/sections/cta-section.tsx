@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/button-link";
 import { FadeIn } from "@/components/ui/fade-in";
+import { Phrases } from "@/components/ui/phrase-text";
 import { SectionLabel } from "@/components/ui/section-label";
 
 /*
@@ -10,7 +11,7 @@ import { SectionLabel } from "@/components/ui/section-label";
 
 export function CtaSection() {
   return (
-    <section className="w-full border-y border-[#e3e0d7] bg-beige">
+    <section className="w-full border-y border-[#e3e0d7] bg-cream">
       <div
         className="
           [--px:20] [--py:32] [--gap:20]
@@ -43,10 +44,12 @@ export function CtaSection() {
               md:[--top:12]
               mt-[calc(var(--top)*var(--space-unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-              leading-[1.7] tracking-[0.02em] text-copy text-pretty [word-break:auto-phrase]
+              leading-[1.7] tracking-[0.02em] text-copy [word-break:auto-phrase]
             "
           >
-            東海3県を中心に全国対応可。品物や訪問日について、お気軽にお聞かせください。
+            <Phrases
+              items={["東海3県を中心に全国対応可。", "品物や訪問日について、", "お気軽にお聞かせください。"]}
+            />
           </p>
         </FadeIn>
 

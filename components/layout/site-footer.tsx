@@ -6,14 +6,16 @@ import Link from "next/link";
   - SP：リンクを折り返し、コピーライトを下に置く（独自設計）
 */
 
-// TODO: 元サイトの「お役立ちコラム」は一覧ページ（/column/）へのリンク。一覧ページを作成したら差し替える
 const footerLinks = [
   { label: "トップ", href: "#top" },
   { label: "取扱品目", href: "#items" },
-  { label: "代表挨拶", href: "#message" },
+  { label: "ご利用の流れ・費用", href: "#flow" },
   { label: "対応エリア", href: "#area" },
+  { label: "私たちについて", href: "#our-story" },
   { label: "よくある質問", href: "#faq" },
-  { label: "お役立ちコラム", href: "#column" },
+  { label: "コラム", href: "#column" },
+  { label: "お問い合わせ", href: "#contact" },
+  { label: "会社概要", href: "#company" },
   { label: "個人情報の取り扱い", href: "#privacy" },
 ];
 

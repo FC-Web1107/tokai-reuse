@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { FadeIn } from "@/components/ui/fade-in";
+import { KeepTail, Phrases } from "@/components/ui/phrase-text";
 import { SectionLabel } from "@/components/ui/section-label";
 import { asset } from "@/lib/utils";
 
@@ -128,7 +129,7 @@ export function AppraisalSection() {
             <SectionLabel>Care in Every Detail</SectionLabel>
             <h2
               className="
-                [--fs:22] [--top:12]
+                [--fs:20] [--top:12]
                 md:[--fs:30] md:[--top:20]
                 mt-[calc(var(--top)*var(--space-unit))]
                 font-serif text-balance [word-break:auto-phrase]
@@ -136,7 +137,7 @@ export function AppraisalSection() {
                 font-normal leading-[1.6] tracking-[0em] text-ink
               "
             >
-              お品物にも、その想いにも、誠実に。
+              <Phrases items={["お品物にも、", "その想いにも、", "誠実に。"]} />
             </h2>
           </FadeIn>
           <FadeIn
@@ -151,7 +152,7 @@ export function AppraisalSection() {
               md:leading-[2.2]
             "
           >
-            ご自宅に眠る時計から、暮らしの小さなお品物まで。素材や状態を確認し、査定内容をわかりやすくお伝えします。
+            <KeepTail text="ご自宅に眠る時計から、暮らしの小さなお品物まで。素材や状態を確認し、査定内容をわかりやすくお伝えします。" />
           </FadeIn>
           <FadeIn
             as="p"
@@ -165,6 +166,8 @@ export function AppraisalSection() {
             "
           >
             査定担当　松本 祐輝
+            {/* TODO: ご自宅に伺う担当者の案内はクライアント確認用の文案。確定したら差し替える */}
+            <span className="block">ご自宅へは、査定担当が直接伺います。</span>
           </FadeIn>
           <FadeIn
             delay={0.3}

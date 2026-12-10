@@ -2,7 +2,6 @@ import { FloatingContact } from "@/components/layout/floating-contact";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { AboutSection } from "@/components/sections/about-section";
-import { ApproachSection } from "@/components/sections/approach-section";
 import { AppraisalSection } from "@/components/sections/appraisal-section";
 import { AreaSection } from "@/components/sections/area-section";
 import { ColumnSection } from "@/components/sections/column-section";
@@ -18,7 +17,8 @@ import { PolicySection } from "@/components/sections/policy-section";
 
 /*
   トップページ。セクションコンポーネントを順番に並べるだけにする。
-  FAQ以降（お問い合わせ・会社情報・フッター・SP下部の固定ボタン）は元サイトの内容をもとに実装
+  - 並び順は、出張買取を探して初めて来た人が知りたい順（品物 → 流れ・費用 → 安心 → エリア → 人 → 質問 → 連絡）
+  - 「私たちについて」は、想い（WHO WE ARE / WHY WE CARE）・査定担当・代表あいさつをまとめた欄
 */
 
 export default function Home() {
@@ -27,17 +27,16 @@ export default function Home() {
       <SiteHeader />
       <main className="w-full">
         <FvSection />
-        <ApproachSection />
-        <CtaSection />
-        <AboutSection />
         <ItemsSection />
-        <AppraisalSection />
-        <PolicySection />
         <FlowSection />
-        <MessageSection />
+        <PolicySection />
+        <CtaSection />
         <AreaSection />
-        <ColumnSection />
+        <AboutSection />
+        <AppraisalSection />
+        <MessageSection />
         <FaqSection />
+        <ColumnSection />
         <ContactSection />
         <CompanySection />
       </main>

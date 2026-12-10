@@ -6,13 +6,14 @@ import type { Swiper as SwiperInstance } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css";
 import { FadeIn } from "@/components/ui/fade-in";
+import { KeepTail, Phrases } from "@/components/ui/phrase-text";
 import { SectionLabel } from "@/components/ui/section-label";
 import { useDesignSpacePx } from "@/lib/use-design-scale";
 import { asset } from "@/lib/utils";
 
 /*
   取扱品目（FIND YOUR ITEMS）
-  - カードをスライダーで表示（PC：3枚表示 / 768〜1023px：2枚表示 / SP：1枚＋次のカードを少し見せる）
+  - カードをスライダーで表示（PC：3枚表示 / 768〜1023px：2枚表示 / SP：1枚を中央に置き、前後のカードを左右に少し見せる）
   - ドット・前後ボタンはデザインに合わせて独自に描画し、Swiper を操作する
   - カード画像は仮画像（IMG-02〜07・AI生成）。正式写真を受領したら public/main/items/ の同名ファイルを差し替える
 */
@@ -156,7 +157,7 @@ export function ItemsSection() {
                 font-normal leading-[1.5] tracking-[0.02em] text-white
               "
             >
-              身近なものから、大切な資産まで。
+              <Phrases items={["身近なものから、", "大切な資産まで。"]} />
             </h2>
           </FadeIn>
           <FadeIn
@@ -170,22 +171,30 @@ export function ItemsSection() {
               leading-[2] tracking-[0.02em] text-white/75
             "
           >
-            掲載のない品物も、名前がわからないものも。幅広いジャンルの査定をご相談いただけます。
+            <Phrases
+              items={["掲載のない品物も、", "名前がわからないものも。", "幅広いジャンルの査定を", "ご相談いただけます。"]}
+            />
           </FadeIn>
         </div>
 
-        {/* 品目カード（スライダー） */}
+        {/* 品目カード（スライダー）。SPは画面幅いっぱいに広げ、表示中のカードを中央に置いて左右に前後のカードを見せる */}
         <div
           className="
-            [--top:28]
-            md:[--top:38]
+            [--top:28] [--left:-20] [--right:-20]
+            md:[--top:38] md:[--left:0] md:[--right:0]
             mt-[calc(var(--top)*var(--space-unit))]
+            ml-[calc(var(--left)*var(--space-unit))]
+            mr-[calc(var(--right)*var(--space-unit))]
           "
         >
           <Swiper
-            slidesPerView={1.15}
+            slidesPerView="auto"
+            centeredSlides
             spaceBetween={spaceBetween}
-            breakpoints={{ 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }}
+            breakpoints={{
+              768: { slidesPerView: 2, centeredSlides: false },
+              1024: { slidesPerView: 3, centeredSlides: false },
+            }}
             onSwiper={(instance) => {
               setSwiper(instance);
               syncSliderState(instance);
@@ -193,7 +202,12 @@ export function ItemsSection() {
             onSlideChange={syncSliderState}
             onBreakpoint={syncSliderState}
             onResize={syncSliderState}
-            className="w-full [&_.swiper-slide]:h-auto"
+            className="
+              [--w:302]
+              w-full
+              [&_.swiper-slide]:h-auto
+              [&_.swiper-slide]:w-[calc(var(--w)*var(--unit))]
+            "
           >
             {items.map((item) => (
               <SwiperSlide key={item.id}>
@@ -280,7 +294,7 @@ export function ItemsSection() {
                         leading-[2.05] tracking-[0.02em] text-copy
                       "
                     >
-                      {item.text}
+                      <KeepTail text={item.text} />
                     </FadeIn>
                   </div>
                 </article>
@@ -359,7 +373,7 @@ export function ItemsSection() {
             leading-[2.05] tracking-[0.02em] text-white/60
           "
         >
-          掲載画像は取扱品目を伝えるイメージです。実際の買取実績・在庫ではありません。品目・状態・需要等によって買取できない場合があります。小型家具は状態・搬出条件を確認します。大型品は専門業者をご案内できる場合があります。お酒は取り扱っておりません。
+          <KeepTail text="掲載画像は取扱品目を伝えるイメージです。実際の買取実績・在庫ではありません。品目・状態・需要等によって買取できない場合があります。小型家具は状態・搬出条件を確認します。大型品は専門業者をご案内できる場合があります。お酒は取り扱っておりません。" />
         </FadeIn>
       </div>
     </section>

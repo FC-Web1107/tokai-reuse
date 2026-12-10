@@ -1,4 +1,5 @@
 import { FadeIn } from "@/components/ui/fade-in";
+import { KeepTail, Phrases } from "@/components/ui/phrase-text";
 import { SectionLabel } from "@/components/ui/section-label";
 
 /*
@@ -64,14 +65,14 @@ export function ApproachSection() {
           <FadeIn
             as="h3"
             className="
-              [--fs:19]
+              [--fs:17]
               md:[--fs:23]
               font-serif text-balance [word-break:auto-phrase]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
               font-normal leading-[1.65] tracking-[0em] text-ink
             "
           >
-            値段がわからない品物も、まずはお話から。
+            <Phrases items={["値段がわからない品物も、", "まずはお話から。"]} />
           </FadeIn>
           <div
             className="
@@ -94,7 +95,7 @@ export function ApproachSection() {
                   leading-[2] tracking-[0.02em] text-copy
                 "
               >
-                {paragraph}
+                <KeepTail text={paragraph} />
               </FadeIn>
             ))}
           </div>

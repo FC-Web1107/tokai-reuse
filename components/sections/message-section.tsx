@@ -1,12 +1,13 @@
 import Image from "next/image";
 import { FadeIn } from "@/components/ui/fade-in";
+import { KeepTail } from "@/components/ui/phrase-text";
 import { SectionLabel } from "@/components/ui/section-label";
 import { asset } from "@/lib/utils";
 
 /*
   代表挨拶（A MESSAGE FROM US）
   - 左カラムの代表写真は元サイトの素材（3:4 の写真を、デザインの表示領域 4:5 に合わせて切り抜く）
-  - SP：写真を上、テキストを下に縦積み（独自設計）
+  - SP：写真を上、テキストを下に縦積み（独自設計）。見出しはファーストビューと同じく2行目を右にずらす
 */
 
 const paragraphs = [
@@ -93,7 +94,18 @@ export function MessageSection() {
                     font-normal leading-[1.6] tracking-[0em] text-ink
                   "
                 >
-                  ものを手放すときにも、あたたかい安心を。
+                  <span className="block md:inline-block">ものを手放すときにも、</span>
+                  <span
+                    className="
+                      [--left:28]
+                      md:[--left:0]
+                      block
+                      ml-[calc(var(--left)*var(--unit))]
+                      md:inline-block
+                    "
+                  >
+                    あたたかい安心を。
+                  </span>
                 </h2>
               </FadeIn>
               <div
@@ -114,11 +126,11 @@ export function MessageSection() {
                       [--fs:14]
                       md:[--fs:13]
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                      leading-[2] tracking-[0.02em] text-copy text-pretty [word-break:auto-phrase]
+                      leading-[2] tracking-[0.02em] text-copy md:[word-break:auto-phrase]
                       md:leading-[2.1]
                     "
                   >
-                    {paragraph}
+                    <KeepTail text={paragraph} keepTogether={["松本由香里"]} />
                   </FadeIn>
                 ))}
               </div>

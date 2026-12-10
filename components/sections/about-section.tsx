@@ -1,4 +1,5 @@
 import { FadeIn } from "@/components/ui/fade-in";
+import { KeepTail, Phrases } from "@/components/ui/phrase-text";
 import { SectionLabel } from "@/components/ui/section-label";
 
 /*
@@ -57,7 +58,7 @@ export function AboutSection() {
             <SectionLabel>Who We Are</SectionLabel>
             <h2
               className="
-                [--fs:22] [--top:12]
+                [--fs:19] [--top:12]
                 md:[--fs:28] md:[--top:20]
                 mt-[calc(var(--top)*var(--space-unit))]
                 font-serif text-balance [word-break:auto-phrase]
@@ -65,7 +66,7 @@ export function AboutSection() {
                 font-normal leading-[1.6] tracking-[0.04em] text-ink
               "
             >
-              暮らしの整理に、身近な相談相手を。
+              <Phrases items={["暮らしの整理に、", "身近な相談相手を。"]} />
             </h2>
             <p
               className="
@@ -76,7 +77,7 @@ export function AboutSection() {
                 leading-[1.7] tracking-[0.02em] text-gold-dark
               "
             >
-              一宮市を拠点に、東海3県を中心として全国対応可。
+              <KeepTail text="一宮市を拠点に、東海3県を中心として全国対応可。" />
             </p>
           </FadeIn>
 
@@ -91,7 +92,7 @@ export function AboutSection() {
           >
             {introParagraphs.map((paragraph, index) => (
               <FadeIn key={paragraph} as="p" delay={0.1 * index} className={bodyTextClass}>
-                {paragraph}
+                <KeepTail text={paragraph} />
               </FadeIn>
             ))}
             <FadeIn
@@ -103,7 +104,7 @@ export function AboutSection() {
                 leading-[1.8] tracking-[0.02em] text-copy
               "
             >
-              買取の可否は品目・状態・需要等により異なります。家電は原則製造5年以内が対象です。
+              <KeepTail text="買取の可否は品目・状態・需要等により異なります。家電は原則製造5年以内が対象です。" />
             </FadeIn>
           </div>
         </div>
@@ -120,7 +121,7 @@ export function AboutSection() {
           {/* 見出し */}
           <FadeIn
             className="
-              [--px:20] [--py:32]
+              [--px:16] [--py:32]
               md:[--px:47] md:[--py:44]
               flex flex-col
               px-[calc(var(--px)*var(--space-unit))]
@@ -130,7 +131,7 @@ export function AboutSection() {
             <SectionLabel>Why We Care</SectionLabel>
             <h3
               className="
-                [--fs:22] [--top:12]
+                [--fs:20] [--top:12]
                 md:[--fs:28] md:[--top:15]
                 mt-[calc(var(--top)*var(--space-unit))]
                 font-serif text-balance [word-break:auto-phrase]
@@ -138,9 +139,10 @@ export function AboutSection() {
                 font-normal leading-[1.75] tracking-[0.04em] text-ink
               "
             >
-              手放す前に、
-              <br />
-              価値を知る機会を。
+              {/* SPは1行、PCはFigmaどおり2行 */}
+              <Phrases items={["手放す前に、"]} />
+              <br className="hidden md:block" />
+              <Phrases items={["価値を知る機会を。"]} />
             </h3>
             <p
               className="
@@ -151,14 +153,14 @@ export function AboutSection() {
                 leading-[1.9] tracking-[0.02em] text-copy
               "
             >
-              「まずは相談」をお伝えするのには、私自身の経験があるからです。
+              <KeepTail text="「まずは相談」をお伝えするのには、私自身の経験があるからです。" />
             </p>
           </FadeIn>
 
           {/* 本文 */}
           <div
             className="
-              [--px:20] [--py:32]
+              [--px:16] [--py:32]
               md:[--px:46] md:[--py:44]
               flex min-w-0 flex-col
               px-[calc(var(--px)*var(--space-unit))]
@@ -171,12 +173,12 @@ export function AboutSection() {
               as="p"
               className="
                 [--fs:16]
-                font-serif text-balance [word-break:auto-phrase]
+                font-serif text-balance [word-break:auto-phrase] [font-feature-settings:'palt']
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                 leading-[1.6] tracking-[0em] text-gold-dark
               "
             >
-              「もう使わないし、きっと値段もつかないだろう」
+              <Phrases items={["「もう使わないし、", "きっと値段もつかないだろう」"]} />
             </FadeIn>
             <div
               className="
@@ -189,14 +191,14 @@ export function AboutSection() {
               <FadeIn as="p" delay={0.1} className={bodyTextClass}>
                 私も以前は、そんなふうに考え、
                 <strong className="font-medium text-ink">
-                  価値を知らないまま品物を捨ててしまったことがあります。
+                  <KeepTail text="価値を知らないまま品物を捨ててしまったことがあります。" />
                 </strong>
               </FadeIn>
               <FadeIn as="p" delay={0.2} className={bodyTextClass}>
-                その経験があるから、古い、使わない、名前がわからないという理由だけで、確かめる機会までなくしてほしくないと思っています。
+                <KeepTail text="その経験があるから、古い、使わない、名前がわからないという理由だけで、確かめる機会までなくしてほしくないと思っています。" />
               </FadeIn>
               <FadeIn as="p" delay={0.3} className={bodyTextClass}>
-                もちろん、査定しても値段がつかないものはあります。それでも、価値や手放し方を知ってから考えることで、選べる道が増えるかもしれません。迷っている品物があれば、そのお話を聞かせてください。
+                <KeepTail text="もちろん、査定しても値段がつかないものはあります。それでも、価値や手放し方を知ってから考えることで、選べる道が増えるかもしれません。迷っている品物があれば、そのお話を聞かせてください。" />
               </FadeIn>
             </div>
             <FadeIn

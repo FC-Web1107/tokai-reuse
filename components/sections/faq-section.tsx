@@ -1,10 +1,12 @@
 import { FadeIn } from "@/components/ui/fade-in";
+import { KeepTail, PhraseText, Phrases } from "@/components/ui/phrase-text";
 import { SectionLabel } from "@/components/ui/section-label";
 
 /*
   よくある質問（BEFORE YOU ASK）
   - 質問は <details> / <summary> で開閉する（JavaScript 不要）
   - 質問・回答は元サイト（tokai-premium-reuse-original-comparison）の文言
+  - 「ご用意いただくもの」は流れ・費用の欄に移し、構成書の「品物が一点だけでも」を追加
 */
 
 const faqs = [
@@ -12,6 +14,12 @@ const faqs = [
     question: "掲載されていない品物も相談できますか？",
     answer:
       "はい。掲載のない品物や、名前・価値がわからないものもご相談ください。買取の可否は品目・状態・需要等を確認して判断します。お酒は取り扱っておりません。",
+  },
+  {
+    question: "品物が一点だけでも、来てもらえますか？",
+    // TODO: 回答はクライアント確認用の文案。確定したら差し替える
+    answer:
+      "はい、一点からでも伺います。お住まいの地域と品物の種類をお知らせいただければ、訪問できる日時をご案内します。",
   },
   {
     question: "古いものや、壊れたものでも見てもらえますか？",
@@ -37,11 +45,6 @@ const faqs = [
     question: "家族と一緒に相談しても大丈夫ですか？",
     answer:
       "もちろんです。お一人でも、ご家族と一緒でも、ご希望に合わせてご相談ください。ご本人以外の所有物は、所有者の意思や売却権限を確認させていただきます。",
-  },
-  {
-    question: "買取の際は、何を用意すればいいですか？",
-    answer:
-      "ご本人確認書類をご用意ください。箱・保証書・付属品があれば、一緒に拝見します。必要書類の詳細は、ご予約時にご案内します。",
   },
   {
     question: "訪問日時と支払い方法を教えてください。",
@@ -84,7 +87,7 @@ export function FaqSection() {
               font-normal leading-[1.6] tracking-[0em] text-ink
             "
           >
-            気になることに、お答えします。
+            <Phrases items={["気になることに、", "お答えします。"]} />
           </h2>
           <p
             className="
@@ -96,7 +99,7 @@ export function FaqSection() {
               leading-[2.1] tracking-[0.02em] text-copy
             "
           >
-            こちらにないご質問も、電話・メールでお気軽にお聞かせください。
+            <Phrases items={["こちらにないご質問も、", "電話・メールで", "お気軽にお聞かせください。"]} />
           </p>
         </FadeIn>
 
@@ -133,10 +136,10 @@ export function FaqSection() {
                       md:[--fs:14]
                       min-w-0 flex-1
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                      leading-[1.6] tracking-[0.02em] text-ink text-pretty [word-break:auto-phrase]
+                      leading-[1.6] tracking-[0.02em] text-ink [word-break:auto-phrase]
                     "
                   >
-                    {faq.question}
+                    <PhraseText text={faq.question} />
                   </span>
                   {/* 開閉アイコン（＋ / 開いたら × に回転） */}
                   <svg
@@ -165,7 +168,7 @@ export function FaqSection() {
                     leading-[2] tracking-[0.02em] text-copy
                   "
                 >
-                  {faq.answer}
+                  <KeepTail text={faq.answer} />
                 </p>
               </details>
             </FadeIn>

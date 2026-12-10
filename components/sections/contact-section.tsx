@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { FadeIn } from "@/components/ui/fade-in";
+import { Phrases } from "@/components/ui/phrase-text";
 import { SectionLabel } from "@/components/ui/section-label";
 import { asset } from "@/lib/utils";
 
@@ -7,7 +8,7 @@ import { asset } from "@/lib/utils";
   お問い合わせ（LET'S START WITH A CONVERSATION）
   - 元サイト（tokai-premium-reuse-original-comparison）の内容・数値をもとに実装
   - 背景写真は元サイトの素材。濃紺のグラデーションを重ねている
-  - LINE・Instagram はリンク先が未確定（元サイトでも「準備中」）のため、ボタンの見た目のみ表示
+  - LINE・Instagram はリンク先が未確定のため、ボタンの見た目のみ表示
     TODO: リンク先が決まったら <a href="..." target="_blank" rel="noopener noreferrer"> に変更する
   - SP：連絡先ボックス・相談内容を縦積み（独自設計）
 */
@@ -22,14 +23,16 @@ const contactOptions = [
     label: "お電話でのご相談",
     value: phoneNumber,
     href: phoneHref,
-    note: "タップして電話をかける",
+    // TODO: 受付時間はクライアント確認用の文案。確定したら差し替える
+    note: "受付時間 9:00〜18:00／タップして電話をかける",
     valueSizeClass: "[--fs:24] md:[--fs:27]",
   },
   {
     label: "メールでのご相談",
     value: mailAddress,
     href: mailHref,
-    note: "メールアプリを開く",
+    // TODO: 返信の目安はクライアント確認用の文案。確定したら差し替える
+    note: "2営業日以内にお返事します",
     valueSizeClass: "[--fs:18] md:[--fs:19]",
   },
 ];
@@ -109,15 +112,17 @@ export function ContactSection() {
               md:[--fs:13] md:[--top:23]
               mt-[calc(var(--top)*var(--space-unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-              leading-[2] text-[#e1e7ed] text-pretty [word-break:auto-phrase]
+              leading-[2] text-[#e1e7ed] [word-break:auto-phrase]
               md:leading-[2.1]
             "
           >
-            お品物のことも、お片づけのことも。売るかどうかを決める前に、お気軽にご相談ください。
+            <Phrases
+              items={["お品物のことも、", "お片づけのことも。", "売るかどうかを決める前に、", "お気軽にご相談ください。"]}
+            />
           </p>
         </FadeIn>
 
-        {/* LINE・Instagram（リンク準備中） */}
+        {/* LINE・Instagram */}
         <FadeIn
           delay={0.1}
           className="
@@ -156,7 +161,9 @@ export function ContactSection() {
                 h-[calc(var(--h)*var(--unit))]
               "
             />
-            <span>LINEからのお問い合わせはこちら</span>
+            <span>
+              <Phrases items={["LINEからの", "お問い合わせはこちら"]} />
+            </span>
           </div>
 
           {/* TODO: Instagramのリンク先が決まったら <a> に変更する */}
@@ -186,25 +193,11 @@ export function ContactSection() {
           </div>
         </FadeIn>
 
-        <FadeIn
-          as="p"
-          delay={0.15}
-          className="
-            [--fs:11] [--top:18]
-            md:[--top:22]
-            mt-[calc(var(--top)*var(--space-unit))]
-            text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-            leading-[1.9] text-[#e1e7ed]
-          "
-        >
-          LINE・Instagramのリンクは準備中です。
-        </FadeIn>
-
         {/* 電話・メール */}
         <div
           className="
-            [--top:24] [--gap:12] [--w:850]
-            md:[--top:30] md:[--gap:24]
+            [--top:40] [--gap:12] [--w:850]
+            md:[--top:48] md:[--gap:24]
             grid w-full max-w-[calc(var(--w)*var(--unit))] grid-cols-1
             mt-[calc(var(--top)*var(--space-unit))]
             gap-[calc(var(--gap)*var(--space-unit))]
@@ -302,10 +295,12 @@ export function ContactSection() {
             md:[--top:22]
             mt-[calc(var(--top)*var(--space-unit))]
             text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-            leading-[1.9] text-[#e1e7ed] text-pretty [word-break:auto-phrase]
+            leading-[1.9] text-[#e1e7ed] [word-break:auto-phrase]
           "
         >
-          写真があれば、事前確認の参考になります。最終的な買取金額は実物を確認してご案内します。
+          <Phrases
+            items={["写真があれば、", "事前確認の参考になります。", "最終的な買取金額は", "実物を確認してご案内します。"]}
+          />
         </FadeIn>
       </div>
     </section>

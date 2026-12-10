@@ -1,4 +1,5 @@
 import { FadeIn } from "@/components/ui/fade-in";
+import { KeepTail, Phrases } from "@/components/ui/phrase-text";
 import { SectionLabel } from "@/components/ui/section-label";
 
 /*
@@ -6,24 +7,25 @@ import { SectionLabel } from "@/components/ui/section-label";
   - PC：見出し＋リード文の2カラム、区切り線、3カラムの約束
   - SP・768〜1023px：3つの約束を縦積みにし、区切りを上罫線に切り替え（768〜1023pxは3カラムだと列が狭く読みにくいため）
   - 02の見出しはデザイン画像で他より小さい文字サイズのため、PCのみ個別に指定している
+  - 約束の見出しは語句ごとに改行する（SPは1行に収まる文字サイズ）
 */
 
 const policies = [
   {
     number: "01",
-    title: "ご納得を大切に、丁寧なお取引を。",
+    title: ["ご納得を大切に、", "丁寧なお取引を。"],
     titleSizeClass: "md:[--fs:20]",
     text: "査定金額とその理由をわかりやすくご説明します。迷われていることも、気になることも、そのままお聞かせください。",
   },
   {
     number: "02",
-    title: "ご依頼の品物に、きちんと向き合います。",
+    title: ["ご依頼の品物に、", "きちんと向き合います。"],
     titleSizeClass: "md:[--fs:16.5]",
     text: "無理な買取や、ご依頼のない品物の売却勧誘は行いません。金額と説明をご確認いただいてから、ご判断ください。",
   },
   {
     number: "03",
-    title: "お約束の日時に、ご自宅へ伺います。",
+    title: ["お約束の日時に、", "ご自宅へ伺います。"],
     titleSizeClass: "md:[--fs:20]",
     text: "訪問はご予約制。お一人でも、ご家族と一緒でも、ご希望に合わせてご相談ください。お客様の情報も大切に扱います。",
   },
@@ -85,7 +87,7 @@ export function PolicySection() {
               md:leading-[2.25]
             "
           >
-            お客様のお話を伺い、査定の内容を丁寧にお伝えする。当たり前のことを、一つずつ誠実に。ご納得いただけるお取引を大切にします。
+            <KeepTail text="お客様のお話を伺い、査定の内容を丁寧にお伝えする。当たり前のことを、一つずつ誠実に。ご納得いただけるお取引を大切にします。" />
           </FadeIn>
         </div>
 
@@ -142,7 +144,7 @@ export function PolicySection() {
                 </p>
                 <h3
                   className={`
-                    [--fs:19] [--top:14]
+                    [--fs:17] [--top:14]
                     md:[--top:17]
                     ${policy.titleSizeClass}
                     mt-[calc(var(--top)*var(--space-unit))]
@@ -151,7 +153,7 @@ export function PolicySection() {
                     font-normal leading-[1.6] tracking-[0.05em] text-ink
                   `}
                 >
-                  {policy.title}
+                  <Phrases items={policy.title} />
                 </h3>
                 <p
                   className="
@@ -163,7 +165,7 @@ export function PolicySection() {
                     md:leading-[2.05]
                   "
                 >
-                  {policy.text}
+                  <KeepTail text={policy.text} />
                 </p>
               </FadeIn>
             </li>

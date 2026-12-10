@@ -104,5 +104,7 @@
     @apply bg-background text-foreground font-sans;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
+    /* 行頭に「ー」や小さい「ッ」などが来ないようにする（日本語の禁則処理） */
+    line-break: strict;
   }
 }

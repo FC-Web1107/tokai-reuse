@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { Phrases } from "@/components/ui/phrase-text";
 import { asset } from "@/lib/utils";
 
 /*
@@ -13,14 +14,14 @@ import { asset } from "@/lib/utils";
   - 元サイトに合わせ、ヘッダーはスクロールしても画面上部に固定（sticky）。お知らせ帯は固定しない
 */
 
+// 並びはページの並び（探す人が多い順）と揃える
 const navItems = [
-  { label: "私たちの想い", href: "#about" },
   { label: "取扱品目", href: "#items" },
-  { label: "ご利用の流れ", href: "#flow" },
+  { label: "ご利用の流れ・費用", href: "#flow" },
   { label: "対応エリア", href: "#area" },
-  { label: "代表挨拶", href: "#message" },
+  { label: "私たちについて", href: "#our-story" },
   { label: "よくある質問", href: "#faq" },
-  { label: "お役立ちコラム", href: "#column" },
+  { label: "コラム", href: "#column" },
 ];
 
 const contactHref = "#contact";
@@ -118,7 +119,7 @@ export function SiteHeader() {
                     className="
                       [--fs:11.5]
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                      leading-[1.6] tracking-[0.04em] text-ink
+                      leading-[1.6] tracking-[0.04em] text-ink whitespace-nowrap
                       transition-opacity duration-300 hover:opacity-60
                     "
                   >
@@ -126,6 +127,37 @@ export function SiteHeader() {
                   </Link>
                 </li>
               ))}
+              {/* 電話番号（受付時間つき）。1280px未満はナビが収まらないため非表示 */}
+              <li className="hidden xl:block">
+                <a
+                  href="tel:0586502840"
+                  className="
+                    flex flex-col items-end
+                    transition-opacity duration-300 hover:opacity-60
+                  "
+                >
+                  <span
+                    className="
+                      [--fs:17]
+                      font-serif
+                      text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
+                      leading-[1.3] tracking-[0.04em] text-ink
+                    "
+                  >
+                    0586-50-2840
+                  </span>
+                  <span
+                    className="
+                      [--fs:9.5]
+                      text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
+                      leading-[1.4] tracking-[0.04em] text-copy
+                    "
+                  >
+                    {/* TODO: 受付時間はクライアント確認用の文案。確定したら差し替える */}
+                    受付時間 9:00〜18:00
+                  </span>
+                </a>
+              </li>
               <li>
                 <Link
                   href={contactHref}
@@ -136,7 +168,7 @@ export function SiteHeader() {
                     py-[calc(var(--py)*var(--space-unit))]
                     bg-navy-light
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                    leading-[1.6] tracking-[0.05em] text-white
+                    leading-[1.6] tracking-[0.05em] text-white whitespace-nowrap
                     transition-opacity duration-300 hover:opacity-85
                   "
                 >
@@ -265,7 +297,8 @@ export function SiteHeader() {
             leading-[1.6] tracking-[0.02em] text-ink
           "
         >
-          開業準備中｜現在は事前のご相談を承っています。訪問・買取の開始は許可取得後にご案内します。
+          {/* TODO: お知らせの文言はクライアント確認用の文案。確定したら差し替える */}
+          <Phrases items={["古物商許可を取得し、", "出張買取の受付を開始しました。"]} />
         </p>
       </div>
     </>

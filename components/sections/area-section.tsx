@@ -1,13 +1,13 @@
 import { ButtonLink } from "@/components/ui/button-link";
 import { FadeIn } from "@/components/ui/fade-in";
+import { KeepTail, Phrases } from "@/components/ui/phrase-text";
 import { ScrollFadeOverlay } from "@/components/ui/scroll-fade-overlay";
 import { SectionLabel } from "@/components/ui/section-label";
 import { asset } from "@/lib/utils";
 
 /*
   対応エリア（SERVICE AREA）
-  - 背景の夜景写真は仮画像（IMG-09・AI生成）
-    TODO: 仮画像（IMG-09）。正式な写真を受領したら public/main/area/area-night-view.webp を差し替える
+  - 背景は元サイトの写真（名古屋のビル・岐阜城・四日市の夜景。愛知・岐阜・三重を表す）
   - 背景は固定（スクロールしても写真は動かず、内容だけが流れる）。動きを減らす設定では通常のスクロールに戻す
     ※iOSのSafariは背景の固定に対応していないため、通常のスクロール表示になる
   - 写真の上に、①文字側を濃くする固定のグラデーション、②スクロールに合わせて濃さが変わる濃紺 を重ねる
@@ -20,12 +20,12 @@ const prefectures = ["愛知県", "岐阜県", "三重県"];
 
 export function AreaSection() {
   return (
-    <section style={{ backgroundImage: `url('${asset("/main/area/area-night-view.webp")}')` }}
+    <section
       id="area"
+      style={{ backgroundImage: `url('${asset("/main/area/area-three-prefectures.webp")}')` }}
       className="
         grid w-full
         bg-navy bg-cover bg-center bg-fixed
-        
         motion-reduce:bg-scroll
       "
     >
@@ -84,7 +84,7 @@ export function AreaSection() {
               leading-[2.1] tracking-[0.02em] text-white/80
             "
           >
-            愛知・岐阜・三重を主な対応エリアとして、ご予約制で訪問します。お住まいの地域とお品物について、まずはお聞かせください。
+            <KeepTail text="愛知・岐阜・三重を主な対応エリアとして、ご予約制で訪問します。お住まいの地域とお品物について、まずはお聞かせください。" />
           </FadeIn>
         </div>
 
@@ -147,7 +147,9 @@ export function AreaSection() {
               leading-[1.7] tracking-[0.02em] text-white/75
             "
           >
-            地域・品目・量・日程によって対応が異なります。訪問の可否は、お問い合わせ時にご案内します。
+            <Phrases
+              items={["地域・品目・量・日程によって", "対応が異なります。", "訪問の可否は、", "お問い合わせ時にご案内します。"]}
+            />
           </FadeIn>
           <FadeIn
             delay={0.3}
