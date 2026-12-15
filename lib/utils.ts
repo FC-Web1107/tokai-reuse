@@ -16,7 +16,7 @@ export function cn(...inputs: ClassValue[]) {
  */
 export function asset(path: string): string
 export function asset<T>(path: T): T
-export function asset(path: any): any {
+export function asset(path: unknown): unknown {
   // 静的インポートした画像（StaticImageData）や undefined はそのまま返す。
   // これにより、どの src に付けても壊れない = 機械的に一括修復できる。
   if (typeof path !== "string") return path

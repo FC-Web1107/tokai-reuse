@@ -8,9 +8,7 @@ import { splitPhrases } from "@/lib/phrase-break";
   - Phrases：見出し用。渡した語句ごとに折り返す（1行に収まる幅では1行のまま）
   - PhraseText：表の値など、文章ではない短いテキスト用。SPでは語句の切れ目（lib/phrase-break.ts）でだけ改行する
   - KeepTail：本文（文章）用。文中は教科書のように行末まで詰めて自然に折り返し、最終行だけを整える
-    ・PC：文末の語句（例：「ご相談ください。」）をまとめて折り返す（Figmaどおり）
-    ・SP：文中は自然に折り返す
-    ・全幅共通：文末の5文字（例：「ください。」）はまとめ、最終行に1〜2文字だけ残る改行を防ぐ
+    文末の5文字（例：「ください。」）をまとめ、最終行に1〜2文字だけ残る改行を防ぐ（PC・SP共通）
 */
 
 // SPだけ、<wbr> の位置（語句の切れ目）でのみ改行する。1語が1行に収まらないときは文字の途中で折り返す
@@ -61,60 +59,6 @@ export function Phrases({ items }: PhrasesProps) {
   );
 }
 
-const PUNCTUATION = /[、。！？」』）]/;
-const STRONG_CHAR = /[㐀-鿿々〆ヵヶ゠-ヿー0-9０-９A-Za-z]/;
-const OKURIGANA = /[いりもちしきつけ]/;
-const PARTICLE = /[にをがでとへ]/;
-const HONORIFIC = /[おご]/;
-const TAIL_MIN = 4;
-const TAIL_MAX = 12;
-const SHORT_TAIL = 6;
-const TAIL_WITH_PARTICLE_MAX = 10;
-
-/* 文末の語句の開始位置を返す（見つからなければ -1） */
-function findTailStart(text: string) {
-  const end = text.length - 1;
-
-  // 1. 最後の読点・句点のあとが短い語句なら、そこから
-  for (let i = end - 1; i >= 0; i -= 1) {
-    if (PUNCTUATION.test(text[i])) {
-      const length = end - i;
-      if (length >= TAIL_MIN && length <= TAIL_MAX) return i + 1;
-      break;
-    }
-  }
-
-  // 2. 文末のひらがなを飛ばし、最後の漢字・カタカナの語から（例：「お聞かせください。」）
-  let i = end;
-  while (i >= 0 && !STRONG_CHAR.test(text[i])) i -= 1;
-  while (i > 0) {
-    const prev = text[i - 1];
-    const beforePrev = text[i - 2] ?? "";
-    if (STRONG_CHAR.test(prev)) {
-      i -= 1;
-    } else if (OKURIGANA.test(prev) && STRONG_CHAR.test(beforePrev)) {
-      // 「問い合わせ」「取り扱い」のような送り仮名は語の一部として含める
-      i -= 2;
-    } else {
-      break;
-    }
-  }
-  if (i > 0 && HONORIFIC.test(text[i - 1])) i -= 1;
-
-  // 3. 語句が短いとき（例：「拝見します。」）は、直前の「漢字＋助詞」も一緒にする（例：「丁寧に拝見します。」）
-  if (text.length - i <= SHORT_TAIL && i > 1 && PARTICLE.test(text[i - 1]) && STRONG_CHAR.test(text[i - 2])) {
-    let j = i - 2;
-    while (j > 0 && STRONG_CHAR.test(text[j - 1])) j -= 1;
-    if (text.length - j <= TAIL_WITH_PARTICLE_MAX) i = j;
-    // 「ご相談を承ります。」のように、前の「お」「ご」も一緒にする
-    if (i > 0 && HONORIFIC.test(text[i - 1])) i -= 1;
-  }
-
-  const length = text.length - i;
-  if (i <= 0 || length < TAIL_MIN - 1 || length > TAIL_MAX + 2) return -1;
-  return i;
-}
-
 type PhraseTextProps = {
   text: string;
 };
@@ -145,6 +89,24 @@ function moveOutOfWords(text: string, index: number, words: string[]) {
   return index;
 }
 
+const KANJI_OR_KATAKANA = /[㐀-鿿々〆ヵヶ゠-ヿー0-9０-９A-Za-z]/;
+const WORD_START_MAX_BACK = 4;
+
+/* 位置が語の途中（例：「拝｜見します。」「構｜いません。」）なら、その語の先頭まで戻す */
+function moveToWordStart(text: string, index: number) {
+  let start = index;
+  while (
+    start > 0 &&
+    index - start < WORD_START_MAX_BACK &&
+    KANJI_OR_KATAKANA.test(text[start - 1])
+  ) {
+    start -= 1;
+  }
+  // 「ご｜相談ください。」のように、語の前の「お」「ご」だけが行末に残らないようにする
+  if (start > 0 && start < index && /[おご]/.test(text[start - 1])) start -= 1;
+  return start;
+}
+
 /* 改行したくない語を whitespace-nowrap で包む */
 function withWordsKept(text: string, words: string[]) {
   if (words.length === 0) return text;
@@ -164,29 +126,16 @@ function withWordsKept(text: string, words: string[]) {
 export function KeepTail({ text, keepTogether = [] }: KeepTailProps) {
   if (text.length <= LAST_LINE_MIN * 2) return <>{withWordsKept(text, keepTogether)}</>;
 
-  const tailStart = findTailStart(text);
-  const lastLineStart = Math.max(
-    tailStart,
-    moveOutOfWords(text, text.length - LAST_LINE_MIN, keepTogether),
+  const lastLineStart = moveOutOfWords(
+    text,
+    moveToWordStart(text, text.length - LAST_LINE_MIN),
+    keepTogether,
   );
-  const lastLine = <span className="whitespace-nowrap">{text.slice(lastLineStart)}</span>;
-
-  if (tailStart <= 0) {
-    return (
-      <>
-        {withWordsKept(text.slice(0, lastLineStart), keepTogether)}
-        {lastLine}
-      </>
-    );
-  }
 
   return (
     <>
-      {withWordsKept(text.slice(0, tailStart), keepTogether)}
-      <span className="md:inline-block">
-        {withWordsKept(text.slice(tailStart, lastLineStart), keepTogether)}
-        {lastLine}
-      </span>
+      {withWordsKept(text.slice(0, lastLineStart), keepTogether)}
+      <span className="whitespace-nowrap">{text.slice(lastLineStart)}</span>
     </>
   );
 }

@@ -47,7 +47,7 @@ export function SiteFooter() {
                 <Link
                   href={link.href}
                   className="
-                    [--fs:12]
+                    [--fs:14]
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                     leading-[2] text-copy
                     transition-opacity duration-300 hover:opacity-60
@@ -61,9 +61,9 @@ export function SiteFooter() {
         </nav>
         <p
           className="
-            [--fs:11]
+            [--fs:12]
             text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-            leading-[2] tracking-[0.04em] text-copy
+            leading-[2] tracking-[0.04em] text-subcopy
           "
         >
           © 2026 TOKAI PREMIUM REUSE

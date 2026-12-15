@@ -3,8 +3,9 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button-link";
 import { FadeIn } from "@/components/ui/fade-in";
-import { Phrases } from "@/components/ui/phrase-text";
+import { KeepTail, Phrases } from "@/components/ui/phrase-text";
 import { SectionLabel } from "@/components/ui/section-label";
+import { hasInstagram, siteConfig } from "@/lib/site-config";
 import { useInstagramFeed } from "@/lib/use-instagram-feed";
 import { asset } from "@/lib/utils";
 
@@ -15,9 +16,8 @@ import { asset } from "@/lib/utils";
   - 投稿を取得できない・0件・連携前のときは、サイト内の写真を投稿の枠に並べる
 */
 
-// TODO: Instagramのアカウント名が決まったら、連携APIのURLとプロフィールURLを設定する
-const INSTAGRAM_API_URL = "";
-const INSTAGRAM_PROFILE_URL = "#";
+// 連携APIのURLとプロフィールURLは lib/site-config.ts で設定する
+// プロフィールURLが未設定のあいだは「Instagramでコラムを見る」ボタンを表示しない
 
 const POST_LIMIT = 4;
 // 連携前・取得できないときに並べる写真（サイト内の写真。投稿を取得できると自動で投稿に切り替わる）
@@ -35,14 +35,14 @@ const postItemClasses = `
 `;
 
 export function ColumnSection() {
-  const { posts } = useInstagramFeed({ apiUrl: INSTAGRAM_API_URL, limit: POST_LIMIT });
+  const { posts } = useInstagramFeed({ apiUrl: siteConfig.instagramApiUrl, limit: POST_LIMIT });
 
   return (
     <section
       id="column"
       className="
-        [--py:64]
-        md:[--py:100]
+        [--py:72]
+        md:[--py:104]
         w-full bg-cream
         py-[calc(var(--py)*var(--space-unit))]
       "
@@ -69,35 +69,35 @@ export function ColumnSection() {
             <SectionLabel>Journal on Instagram</SectionLabel>
             <h2
               className="
-                [--fs:22] [--top:12]
+                [--fs:24] [--top:12]
                 md:[--fs:40] md:[--top:20]
                 mt-[calc(var(--top)*var(--space-unit))]
                 font-serif text-balance [word-break:auto-phrase]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                font-normal leading-[1.5] tracking-[0.03em] text-ink
+                font-medium leading-[1.5] tracking-[0.03em] text-ink
               "
             >
               <Phrases items={["売る前に、", "知っておきたいこと。"]} />
             </h2>
             <p
               className="
-                [--fs:15] [--top:12]
+                [--fs:16] [--top:12]
                 md:[--top:18]
                 mt-[calc(var(--top)*var(--space-unit))]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                leading-[1.7] tracking-[0.02em] text-copy
+                leading-[1.9] tracking-[0.03em] text-copy
               "
             >
-              <Phrases
-                items={["Instagramで、", "大切なお品物の整理に役立つ、", "買取と暮らしのコラムをお届けしています。"]}
-              />
+              <KeepTail text="Instagramで、大切なお品物の整理に役立つ、買取と暮らしのコラムをお届けしています。" />
             </p>
           </FadeIn>
-          <FadeIn delay={0.15} className="shrink-0">
-            <ButtonLink href={INSTAGRAM_PROFILE_URL} variant="outlineDark">
-              Instagramでコラムを見る →
-            </ButtonLink>
-          </FadeIn>
+          {hasInstagram && (
+            <FadeIn delay={0.15} className="w-full shrink-0 md:w-auto">
+              <ButtonLink href={siteConfig.instagramUrl} variant="outlineDark" className="w-full md:w-auto">
+                Instagramでコラムを見る →
+              </ButtonLink>
+            </FadeIn>
+          )}
         </div>
 
         {/*

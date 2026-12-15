@@ -32,13 +32,16 @@ const companyInfo: CompanyInfo[] = [
   { label: "対応エリア", lines: ["愛知・岐阜・三重を中心に全国対応可"] },
 ];
 
+// 途中で改行させない語（番地のような「数字-数字」と「全国対応可」）
+const KEEP_TOGETHER = /(\d+(?:-\d+)+|全国対応可)/;
+
 export function CompanySection() {
   return (
     <section
       id="company"
       className="
-        [--py:64]
-        md:[--py:100]
+        [--py:72]
+        md:[--py:104]
         w-full bg-cream
         py-[calc(var(--py)*var(--space-unit))]
       "
@@ -89,11 +92,11 @@ export function CompanySection() {
             </h2>
             <p
               className="
-                [--fs:15] [--top:12]
+                [--fs:16] [--top:12]
                 md:[--top:20]
                 mt-[calc(var(--top)*var(--space-unit))]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                leading-[2] text-copy [word-break:auto-phrase]
+                leading-[1.9] tracking-[0.03em] text-copy [word-break:auto-phrase]
               "
             >
               <Phrases items={["お品物の価値と、", "お客様の想いを大切に。", "東海3県を中心に全国対応可。"]} />
@@ -116,7 +119,7 @@ export function CompanySection() {
               >
                 <dt
                   className="
-                    [--fs:14]
+                    [--fs:16]
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                     leading-[1.95] text-copy
                   "
@@ -125,7 +128,7 @@ export function CompanySection() {
                 </dt>
                 <dd
                   className="
-                    [--fs:14]
+                    [--fs:16]
                     min-w-0
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                     leading-[1.95] text-ink
@@ -141,14 +144,23 @@ export function CompanySection() {
                   ) : (
                     info.lines.map((line) => (
                       <span key={line} className="block">
-                        <PhraseText text={line} />
+                        {/* 番地・「全国対応可」は途中で改行させない */}
+                        {line.split(KEEP_TOGETHER).map((part, index) =>
+                          index % 2 === 1 ? (
+                            <span key={index} className="whitespace-nowrap">
+                              {part}
+                            </span>
+                          ) : (
+                            <PhraseText key={index} text={part} />
+                          ),
+                        )}
                       </span>
                     ))
                   )}
                   {info.note && (
                     <span
                       className="
-                        [--fs:12] [--top:5]
+                        [--fs:13] [--top:5]
                         block
                         mt-[calc(var(--top)*var(--space-unit))]
                         text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
@@ -184,7 +196,7 @@ export function CompanySection() {
           >
             <summary
               className="
-                [--fs:14]
+                [--fs:16]
                 cursor-pointer
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                 leading-[1.95] text-ink
@@ -194,10 +206,10 @@ export function CompanySection() {
             </summary>
             <p
               className="
-                [--fs:14] [--top:15]
+                [--fs:16] [--top:15]
                 mt-[calc(var(--top)*var(--space-unit))]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                leading-[2] text-copy
+                leading-[1.9] tracking-[0.03em] text-copy
               "
             >
               <KeepTail text="お問い合わせでお預かりする個人情報は、ご相談への回答、予約・取引への対応、法令に基づく記録のために利用し、適切に管理します。法令に基づく場合等を除き、ご本人の同意なく第三者へ提供しません。個人情報に関するお問い合わせは、上記の連絡先へお願いいたします。" />

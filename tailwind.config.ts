@@ -32,9 +32,10 @@ const config = {
           - navy       : 濃紺の背景（FV・取扱品目など）
           - navy-light : 濃紺のボタン
           - ink        : 見出し・強調テキスト
-          - copy       : 本文のグレー（背景とのコントラスト確保のため、画像の見た目よりわずかに濃くしている）
+          - copy       : 本文（読みやすさのため、濃いグレーにしている）
+          - subcopy    : 補足文章・注記
           - gold       : ボタン・装飾のゴールド
-          - gold-dark  : 明るい背景上のゴールド文字
+          - gold-dark  : 明るい背景上のゴールド文字（小さい文字でも読めるよう、濃いゴールドにしている）
           - gold-light : 写真背景（お問い合わせ）上のゴールド文字
           - cream / beige / sand : 背景のベージュ系
           - rule       : 罫線
@@ -44,10 +45,11 @@ const config = {
           light: "#1d2e40",
         },
         ink: "#1f2b38",
-        copy: "#6e7174",
+        copy: "#30343a",
+        subcopy: "#565b62",
         gold: {
           DEFAULT: "#b29b69",
-          dark: "#9a8455",
+          dark: "#786139",
           light: "#d9bd83",
         },
         cream: "#f7f6f1",

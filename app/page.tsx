@@ -14,11 +14,13 @@ import { FvSection } from "@/components/sections/fv-section";
 import { ItemsSection } from "@/components/sections/items-section";
 import { MessageSection } from "@/components/sections/message-section";
 import { PolicySection } from "@/components/sections/policy-section";
+import { ScenesSection } from "@/components/sections/scenes-section";
 
 /*
   トップページ。セクションコンポーネントを順番に並べるだけにする。
-  - 並び順は、出張買取を探して初めて来た人が知りたい順（品物 → 流れ・費用 → 安心 → エリア → 人 → 質問 → 連絡）
-  - 「私たちについて」は、想い（WHO WE ARE / WHY WE CARE）・査定担当・代表あいさつをまとめた欄
+  - 並び順は、出張買取を探して初めて来た人が知りたい順
+    （品物 → 相談の場面 → 流れ・費用 → 安心 → エリア → 人 → 質問 → 連絡）
+  - 「私たちについて」は、東海プレミアムリユースについて（about）・査定担当者の紹介（appraisal）・代表挨拶（message）の3つ
 */
 
 export default function Home() {
@@ -28,6 +30,7 @@ export default function Home() {
       <main className="w-full">
         <FvSection />
         <ItemsSection />
+        <ScenesSection />
         <FlowSection />
         <PolicySection />
         <CtaSection />

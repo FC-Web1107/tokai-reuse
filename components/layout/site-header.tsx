@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Phrases } from "@/components/ui/phrase-text";
+import { siteConfig } from "@/lib/site-config";
 import { asset } from "@/lib/utils";
 
 /*
@@ -117,9 +118,9 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     className="
-                      [--fs:13]
+                      [--fs:14]
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                      leading-[1.6] tracking-[0.04em] text-ink whitespace-nowrap
+                      font-medium leading-[1.6] tracking-[0.03em] text-ink whitespace-nowrap
                       transition-opacity duration-300 hover:opacity-60
                     "
                   >
@@ -130,7 +131,7 @@ export function SiteHeader() {
               {/* 電話番号（受付時間つき）。1280px未満はナビが収まらないため非表示 */}
               <li className="hidden xl:block">
                 <a
-                  href="tel:0586502840"
+                  href={siteConfig.phoneHref}
                   className="
                     flex flex-col items-end
                     transition-opacity duration-300 hover:opacity-60
@@ -144,17 +145,16 @@ export function SiteHeader() {
                       leading-[1.3] tracking-[0.04em] text-ink
                     "
                   >
-                    0586-50-2840
+                    {siteConfig.phoneNumber}
                   </span>
                   <span
                     className="
-                      [--fs:11]
+                      [--fs:12]
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                      leading-[1.4] tracking-[0.04em] text-copy
+                      leading-[1.4] tracking-[0.04em] text-subcopy
                     "
                   >
-                    {/* TODO: 受付時間はクライアント確認用の文案。確定したら差し替える */}
-                    受付時間 9:00〜18:00
+                    受付時間 {siteConfig.receptionHours}
                   </span>
                 </a>
               </li>
@@ -162,13 +162,13 @@ export function SiteHeader() {
                 <Link
                   href={contactHref}
                   className="
-                    [--px:14] [--py:13] [--fs:13]
+                    [--px:16] [--py:12] [--fs:14]
                     inline-flex items-center justify-center
                     px-[calc(var(--px)*var(--space-unit))]
                     py-[calc(var(--py)*var(--space-unit))]
                     bg-navy-light
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                    leading-[1.6] tracking-[0.05em] text-white whitespace-nowrap
+                    font-medium leading-[1.6] tracking-[0.05em] text-white whitespace-nowrap
                     transition-opacity duration-300 hover:opacity-85
                   "
                 >
@@ -252,11 +252,11 @@ export function SiteHeader() {
                   href={item.href}
                   onClick={closeMenu}
                   className="
-                    [--py:16] [--fs:16]
+                    [--py:17] [--fs:16]
                     block
                     py-[calc(var(--py)*var(--space-unit))]
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                    leading-[1.6] tracking-[0.04em] text-ink
+                    font-medium leading-[1.6] tracking-[0.04em] text-ink
                   "
                 >
                   {item.label}
@@ -268,12 +268,12 @@ export function SiteHeader() {
                 href={contactHref}
                 onClick={closeMenu}
                 className="
-                  [--py:16] [--fs:16]
+                  [--py:17] [--fs:16]
                   flex w-full items-center justify-center
                   py-[calc(var(--py)*var(--space-unit))]
                   bg-navy-light
                   text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                  leading-[1.6] tracking-[0.1em] text-white
+                  font-medium leading-[1.6] tracking-[0.1em] text-white
                 "
               >
                 お問い合わせ
@@ -287,8 +287,8 @@ export function SiteHeader() {
       <div className="w-full bg-beige">
         <p
           className="
-            [--px:20] [--py:12] [--fs:13]
-            md:[--px:50] md:[--py:14]
+            [--px:20] [--py:12] [--fs:14]
+            md:[--px:50] md:[--py:14] md:[--fs:15]
             mx-auto w-full max-w-[1280px]
             px-[calc(var(--px)*var(--space-unit))]
             py-[calc(var(--py)*var(--space-unit))]

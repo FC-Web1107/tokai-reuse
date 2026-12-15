@@ -3,6 +3,7 @@ import { cn } from "@/lib/utils";
 
 /*
   セクション見出しの上に置く英字ラベル（OUR APPROACH など）
+  - 書体は装飾用の欧文（Cormorant Garamond / 500）
   - tone は背景に合わせて切り替える
     gold       : 明るい背景（ゴールド文字）
     goldOnDark : 濃紺の背景（ゴールド文字）
@@ -26,10 +27,11 @@ export function SectionLabel({ children, tone = "gold", className }: SectionLabe
     <p
       className={cn(
         `
-          [--fs:11]
-          md:[--fs:12]
+          [--fs:13]
+          md:[--fs:14]
+          font-numeral
           text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-          uppercase leading-[1.5] tracking-[0.18em]
+          font-medium uppercase leading-[1.5] tracking-[0.18em]
         `,
         toneClasses[tone],
         className,

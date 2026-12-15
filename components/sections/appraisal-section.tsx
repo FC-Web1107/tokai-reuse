@@ -6,41 +6,72 @@ import { SectionLabel } from "@/components/ui/section-label";
 import { asset } from "@/lib/utils";
 
 /*
-  CARE IN EVERY DETAIL（お品物にも、その想いにも、誠実に。）
-  - 左：濃紺の額縁付き写真カード（写真・ロゴマークは元サイトの素材）
-  - 右：テキスト＋ボタン
-  - 数値はデザイン画像（PC）からの推定値。SPは縦積み（独自設計）
+  査定担当者の紹介・想い
+  - 以前の「WHY WE CARE」「PERSONAL APPRAISAL」「CARE IN EVERY DETAIL」を1つにまとめた欄
+  - 写真は査定担当（松本 祐輝）。文章・名前も査定担当のもの（代表挨拶は message-section）
+  - PC：左に写真（約45%）、右に見出し・文章（約55%）
+    SP：見出し → 写真 → 本文 → 名前 の順（HTMLの順番どおり。PCはGridの配置で写真を左に置く）
+  - 写真は 4:5。顔・手元・時計が切れない位置で切り抜いている（元の写真は縦長 1065×1477）
 */
+
+const paragraphs = [
+  "私自身、そう思って、価値を確かめないまま品物を捨ててしまったことがあります。",
+  "だからこそ、古いから、使っていないから、名前が分からないからという理由だけで、手放すことを決めてほしくないのです。",
+  "もちろん、すべてのお品物に値段がつくわけではありません。それでも、価値を知ってから、手元に残すか、手放すかを考えていただくことはできます。",
+  "もし、ご自宅に迷っているお品物がありましたら、どうぞ私にお聞かせください。",
+];
 
 export function AppraisalSection() {
   return (
     <section
+      id="appraiser"
       className="
-        [--py:64]
-        md:[--py:105]
-        w-full bg-cream
+        [--py:72]
+        md:[--py:104]
+        w-full bg-sand
         py-[calc(var(--py)*var(--space-unit))]
       "
     >
       <div
         className="
-          [--px:20] [--gap:40] [--w:640]
-          md:[--px:50] md:[--gap:0]
-          mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center
-          gap-[calc(var(--gap)*var(--space-unit))]
+          [--px:20] [--gap:28] [--w:500]
+          md:[--px:50] md:[--gap:72]
+          mx-auto grid w-full max-w-[1280px] grid-cols-1
+          gap-x-[calc(var(--gap)*var(--space-unit))] gap-y-[calc(var(--gap)*var(--space-unit))]
           px-[calc(var(--px)*var(--space-unit))]
-          md:grid-cols-[calc(var(--w)*var(--unit))_minmax(0,1fr)]
+          lg:grid-cols-[calc(var(--w)*var(--unit))_minmax(0,1fr)] lg:gap-y-0
         "
       >
-        {/* 写真カード */}
+        {/* 見出し */}
+        <FadeIn className="flex min-w-0 flex-col lg:col-start-2 lg:row-start-1">
+          <SectionLabel>Why We Care</SectionLabel>
+          <h2
+            className="
+              [--fs:20] [--top:12]
+              md:[--fs:34] md:[--top:20]
+              mt-[calc(var(--top)*var(--space-unit))]
+              font-serif
+              text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
+              font-medium leading-[1.6] tracking-[0.02em] text-ink
+            "
+          >
+            <span className="block">捨ててしまう前に、</span>
+            <span className="block">
+              <Phrases items={["一度だけ、", "価値を確かめてほしい。"]} />
+            </span>
+          </h2>
+        </FadeIn>
+
+        {/* 写真カード（濃紺の額縁） */}
         <FadeIn
           className="
-            [--left:0] [--w:350]
-            md:[--left:43] md:[--w:470]
+            [--w:350]
+            md:[--w:500]
             w-full max-w-[calc(var(--w)*var(--unit))]
-            ml-[calc(var(--left)*var(--unit))]
+            self-start
             bg-navy
             shadow-[0_18px_40px_rgba(20,36,52,0.14)]
+            lg:col-start-1 lg:row-span-2 lg:row-start-1
           "
         >
           <div
@@ -58,21 +89,20 @@ export function AppraisalSection() {
                 border border-white/15
               "
             >
-              {/* 元サイトの写真（縦長）を 5:4 の枠に合わせて、顔と時計が入る位置で切り抜く */}
               <Image
                 src={asset("/main/appraisal/appraisal-image.webp")}
-                alt="査定担当の松本が白い手袋で腕時計を丁寧に査定している様子"
+                alt="査定担当の松本 祐輝が、白い手袋をはめて腕時計を査定している様子"
                 width={1065}
                 height={1477}
-                sizes="(min-width: 768px) 430px, 90vw"
-                className="aspect-[5/4] h-auto w-full object-cover object-[50%_35%]"
+                sizes="(min-width: 1024px) 470px, 90vw"
+                className="aspect-[4/5] h-auto w-full object-cover object-[50%_25%]"
               />
 
               {/* キャプション */}
               <div
                 className="
-                  [--px:6] [--top:26] [--bottom:16] [--gap:12]
-                  md:[--top:30] md:[--bottom:18]
+                  [--px:6] [--top:20] [--bottom:14] [--gap:12]
+                  md:[--top:24] md:[--bottom:16]
                   flex items-center justify-between
                   gap-[calc(var(--gap)*var(--space-unit))]
                   px-[calc(var(--px)*var(--space-unit))]
@@ -83,24 +113,26 @@ export function AppraisalSection() {
                 <div className="flex min-w-0 flex-col">
                   <p
                     className="
-                      [--fs:11]
+                      [--fs:12]
+                      md:[--fs:13]
+                      font-numeral
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                      uppercase leading-[1.5] tracking-[0.15em] text-gold
+                      font-medium uppercase leading-[1.5] tracking-[0.15em] text-gold-light
                     "
                   >
                     Personal Appraisal
                   </p>
                   <p
                     className="
-                      [--fs:16] [--top:8]
-                      md:[--fs:17]
+                      [--fs:16] [--top:6]
+                      md:[--fs:18]
                       mt-[calc(var(--top)*var(--space-unit))]
-                      font-serif text-balance [word-break:auto-phrase]
+                      font-serif
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                       leading-[1.6] tracking-[0.06em] text-white
                     "
                   >
-                    お品物と、誠実に向き合う。
+                    <Phrases items={["お品物と、", "誠実に向き合う。"]} />
                   </p>
                 </div>
                 {/* ロゴマーク（装飾のため alt は空） */}
@@ -123,61 +155,102 @@ export function AppraisalSection() {
           </div>
         </FadeIn>
 
-        {/* テキスト */}
-        <div className="flex min-w-0 flex-col items-start">
-          <FadeIn className="flex flex-col">
-            <SectionLabel>Care in Every Detail</SectionLabel>
-            <h2
-              className="
-                [--fs:20] [--top:12]
-                md:[--fs:30] md:[--top:20]
-                mt-[calc(var(--top)*var(--space-unit))]
-                font-serif text-balance [word-break:auto-phrase]
-                text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                font-normal leading-[1.6] tracking-[0em] text-ink
-              "
-            >
-              <Phrases items={["お品物にも、", "その想いにも、", "誠実に。"]} />
-            </h2>
-          </FadeIn>
+        {/* 本文・名前 */}
+        <div
+          className="
+            [--top:0]
+            lg:[--top:32]
+            flex min-w-0 flex-col items-start
+            mt-[calc(var(--top)*var(--space-unit))]
+            lg:col-start-2 lg:row-start-2
+          "
+        >
           <FadeIn
             as="p"
-            delay={0.1}
             className="
-              [--fs:15] [--top:20]
-              md:[--top:30]
-              mt-[calc(var(--top)*var(--space-unit))]
+              [--fs:18]
+              md:[--fs:21]
+              font-serif [font-feature-settings:'palt']
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-              leading-[2] tracking-[0.02em] text-copy
+              leading-[1.7] tracking-[0.02em] text-gold-dark
             "
           >
-            <KeepTail text="ご自宅に眠る時計から、暮らしの小さなお品物まで。素材や状態を確認し、査定内容をわかりやすくお伝えします。" />
+            <Phrases items={["「もう使わないし、", "きっと値段もつかないだろう」"]} />
           </FadeIn>
-          <FadeIn
-            as="p"
-            delay={0.2}
+          <div
             className="
-              [--fs:13] [--top:18]
-              md:[--top:24]
+              [--top:16] [--gap:16]
+              md:[--top:20] md:[--gap:18]
+              flex flex-col
               mt-[calc(var(--top)*var(--space-unit))]
-              text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-              leading-[1.6] tracking-[0.04em] text-copy
+              gap-[calc(var(--gap)*var(--space-unit))]
             "
           >
-            査定担当　松本 祐輝
-            {/* TODO: ご自宅に伺う担当者の案内はクライアント確認用の文案。確定したら差し替える */}
-            <span className="block">ご自宅へは、査定担当が直接伺います。</span>
-          </FadeIn>
+            {paragraphs.map((paragraph, index) => (
+              <FadeIn
+                key={paragraph}
+                as="p"
+                delay={0.08 * index}
+                className="
+                  [--fs:16]
+                  text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
+                  leading-[1.9] tracking-[0.03em] text-copy
+                "
+              >
+                <KeepTail text={paragraph} />
+              </FadeIn>
+            ))}
+          </div>
+
+          {/* 名前・補足 */}
           <FadeIn
             delay={0.3}
             className="
-              [--top:24]
+              [--top:24] [--gap:6]
               md:[--top:28]
+              flex w-full flex-col
               mt-[calc(var(--top)*var(--space-unit))]
+              gap-[calc(var(--gap)*var(--space-unit))]
             "
           >
-            <ButtonLink href="#flow" variant="outlineDark">
-              ご利用の流れを見る
+            <p
+              className="
+                [--fs:18]
+                md:[--fs:20]
+                font-serif
+                text-right
+                text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
+                font-medium leading-[1.6] tracking-[0.08em] text-ink
+              "
+            >
+              査定担当　松本 祐輝
+            </p>
+            {/* TODO: ご自宅に伺う担当者の案内はクライアント確認用の文案。確定したら差し替える */}
+            <p
+              className="
+                [--fs:14] [--top:10] [--py:12]
+                mt-[calc(var(--top)*var(--space-unit))]
+                pt-[calc(var(--py)*var(--space-unit))]
+                border-t border-rule
+                text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
+                leading-[1.8] tracking-[0.03em] text-subcopy
+              "
+            >
+              ご自宅へは、査定担当が直接伺います。
+            </p>
+          </FadeIn>
+          <FadeIn
+            delay={0.35}
+            className="
+              [--top:24]
+              md:[--top:28]
+              w-full
+              mt-[calc(var(--top)*var(--space-unit))]
+              sm:w-auto
+            "
+          >
+            <ButtonLink href="#flow" variant="outlineDark" className="w-full sm:w-auto">
+              出張買取の流れを見る
             </ButtonLink>
           </FadeIn>
         </div>
