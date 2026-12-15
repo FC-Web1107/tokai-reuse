@@ -44,7 +44,7 @@ export function FvSection() {
           <FadeIn
             as="p"
             className="
-              [--fs:11]
+              [--fs:12]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
               leading-[1.5] tracking-[0.15em] text-white/80
             "
@@ -84,13 +84,12 @@ export function FvSection() {
             as="p"
             delay={0.3}
             className="
-              [--fs:14] [--top:20] [--w:350]
-              md:[--top:25] md:[--w:462]
+              [--fs:15] [--top:20] [--w:350]
+              md:[--fs:16] md:[--top:25] md:[--w:462]
               mt-[calc(var(--top)*var(--space-unit))]
               w-full max-w-[calc(var(--w)*var(--unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
               leading-[2] tracking-[0.06em] text-white/85
-              md:leading-[2.2]
             "
           >
             <KeepTail text="「これって、値段つくの？」そのひと言から、はじめませんか。時計やジュエリーも、ご自宅に眠る小さなものも。お品物と、その向こうにある想いを丁寧に拝見します。" />
@@ -120,7 +119,7 @@ export function FvSection() {
             as="p"
             delay={0.5}
             className="
-              [--fs:13] [--top:16]
+              [--fs:14] [--top:16]
               md:[--top:18]
               mt-[calc(var(--top)*var(--space-unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
@@ -148,7 +147,7 @@ export function FvSection() {
             as="p"
             delay={0.6}
             className="
-              [--fs:11] [--top:20]
+              [--fs:12] [--top:20]
               md:[--top:22]
               mt-[calc(var(--top)*var(--space-unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
@@ -187,7 +186,7 @@ export function FvSection() {
           >
             <span
               className="
-                [--fs:11]
+                [--fs:12]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                 leading-[1.6] tracking-[0.08em] text-gold
               "

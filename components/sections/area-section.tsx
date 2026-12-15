@@ -76,12 +76,12 @@ export function AreaSection() {
             as="p"
             delay={0.1}
             className="
-              [--fs:14] [--top:18] [--w:470]
-              md:[--fs:13] md:[--top:28]
+              [--fs:15] [--top:18] [--w:470]
+              md:[--top:28]
               mt-[calc(var(--top)*var(--space-unit))]
               w-full max-w-[calc(var(--w)*var(--unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-              leading-[2.1] tracking-[0.02em] text-white/80
+              leading-[2] tracking-[0.02em] text-white/80
             "
           >
             <KeepTail text="愛知・岐阜・三重を主な対応エリアとして、ご予約制で訪問します。お住まいの地域とお品物について、まずはお聞かせください。" />
@@ -125,7 +125,7 @@ export function AreaSection() {
             as="p"
             delay={0.2}
             className="
-              [--top:22] [--px:22] [--py:10] [--fs:13]
+              [--top:22] [--px:22] [--py:10] [--fs:14]
               mt-[calc(var(--top)*var(--space-unit))]
               px-[calc(var(--px)*var(--space-unit))]
               py-[calc(var(--py)*var(--space-unit))]
@@ -140,7 +140,7 @@ export function AreaSection() {
             as="p"
             delay={0.25}
             className="
-              [--top:17] [--fs:11]
+              [--top:17] [--fs:12]
               mt-[calc(var(--top)*var(--space-unit))]
               text-center
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
@@ -161,7 +161,7 @@ export function AreaSection() {
             <ButtonLink
               href="#contact"
               variant="outlineLight"
-              className="[--fs:12] [--px:28] tracking-[0.06em]"
+              className="[--fs:13] [--px:28] tracking-[0.06em]"
             >
               訪問について相談する
             </ButtonLink>

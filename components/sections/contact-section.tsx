@@ -37,10 +37,11 @@ const contactOptions = [
   },
 ];
 
+// text は改行してよい区切りごとの配列
 const consultationPoints = [
-  { number: "01", text: "お住まいの市区町村" },
-  { number: "02", text: "品物の種類・おおよその量" },
-  { number: "03", text: "ご希望の訪問日時" },
+  { number: "01", text: ["お住まいの", "市区町村"] },
+  { number: "02", text: ["品物の種類・", "おおよその量"] },
+  { number: "03", text: ["ご希望の", "訪問日時"] },
 ];
 
 export function ContactSection() {
@@ -69,7 +70,7 @@ export function ContactSection() {
         <FadeIn className="flex flex-col items-center">
           <SectionLabel
             tone="goldOnDark"
-            className="[--fs:10] md:[--fs:10] tracking-[0.23em] text-gold-light"
+            className="[--fs:11] md:[--fs:12] tracking-[0.23em] text-gold-light"
           >
             Let&apos;s Start with a Conversation
           </SectionLabel>
@@ -108,12 +109,11 @@ export function ContactSection() {
           </h2>
           <p
             className="
-              [--fs:14] [--top:18]
-              md:[--fs:13] md:[--top:23]
+              [--fs:15] [--top:18]
+              md:[--top:23]
               mt-[calc(var(--top)*var(--space-unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
               leading-[2] text-[#e1e7ed] [word-break:auto-phrase]
-              md:leading-[2.1]
             "
           >
             <Phrases
@@ -137,7 +137,7 @@ export function ContactSection() {
           <div
             className="
               [--px:16] [--py:14] [--gap:10] [--fs:13]
-              md:[--px:25] md:[--py:16] md:[--gap:12] md:[--fs:14]
+              md:[--px:25] md:[--py:16] md:[--gap:12] md:[--fs:15]
               flex items-center
               gap-[calc(var(--gap)*var(--space-unit))]
               px-[calc(var(--px)*var(--space-unit))]
@@ -182,7 +182,7 @@ export function ContactSection() {
             />
             <span
               className="
-                [--fs:10] [--top:4]
+                [--fs:11] [--top:4]
                 mt-[calc(var(--top)*var(--space-unit))]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                 leading-[1.4] text-white
@@ -224,7 +224,7 @@ export function ContactSection() {
               >
                 <span
                   className="
-                    [--fs:12]
+                    [--fs:13]
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                     leading-[1.95] text-gold-light
                   "
@@ -243,7 +243,7 @@ export function ContactSection() {
                 </span>
                 <span
                   className="
-                    [--fs:10]
+                    [--fs:12]
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                     leading-[1.95] text-[#bfcdce]
                   "
@@ -275,7 +275,7 @@ export function ContactSection() {
               as="li"
               delay={0.08 * index}
               className="
-                [--fs:12] [--gap:10]
+                [--fs:14] [--gap:10]
                 flex items-baseline
                 gap-[calc(var(--gap)*var(--space-unit))]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
@@ -283,7 +283,9 @@ export function ContactSection() {
               "
             >
               <span className="text-[#e2cb9f]">{point.number}</span>
-              <span>{point.text}</span>
+              <span>
+                <Phrases items={point.text} />
+              </span>
             </FadeIn>
           ))}
         </ul>
@@ -291,7 +293,7 @@ export function ContactSection() {
         <FadeIn
           as="p"
           className="
-            [--fs:11] [--top:18]
+            [--fs:12] [--top:18]
             md:[--top:22]
             mt-[calc(var(--top)*var(--space-unit))]
             text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]

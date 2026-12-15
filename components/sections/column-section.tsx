@@ -81,8 +81,8 @@ export function ColumnSection() {
             </h2>
             <p
               className="
-                [--fs:14] [--top:12]
-                md:[--fs:13] md:[--top:18]
+                [--fs:15] [--top:12]
+                md:[--top:18]
                 mt-[calc(var(--top)*var(--space-unit))]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                 leading-[1.7] tracking-[0.02em] text-copy

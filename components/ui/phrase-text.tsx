@@ -9,7 +9,8 @@ import { splitPhrases } from "@/lib/phrase-break";
   - PhraseText：表の値など、文章ではない短いテキスト用。SPでは語句の切れ目（lib/phrase-break.ts）でだけ改行する
   - KeepTail：本文（文章）用。文中は教科書のように行末まで詰めて自然に折り返し、最終行だけを整える
     ・PC：文末の語句（例：「ご相談ください。」）をまとめて折り返す（Figmaどおり）
-    ・SP：文末の5文字（例：「ください。」）だけをまとめ、最終行に1〜2文字だけ残る改行を防ぐ
+    ・SP：文中は自然に折り返す
+    ・全幅共通：文末の5文字（例：「ください。」）はまとめ、最終行に1〜2文字だけ残る改行を防ぐ
 */
 
 // SPだけ、<wbr> の位置（語句の切れ目）でのみ改行する。1語が1行に収まらないときは文字の途中で折り返す
@@ -129,8 +130,8 @@ type KeepTailProps = {
   keepTogether?: string[];
 };
 
-// SPで最終行に残す最小の文字数（例：「ください。」）
-const SP_LAST_LINE_MIN = 5;
+// 最終行に残す最小の文字数（例：「ください。」）
+const LAST_LINE_MIN = 5;
 
 /* index が改行したくない語の途中なら、その語の先頭を返す */
 function moveOutOfWords(text: string, index: number, words: string[]) {
@@ -161,14 +162,14 @@ function withWordsKept(text: string, words: string[]) {
 }
 
 export function KeepTail({ text, keepTogether = [] }: KeepTailProps) {
-  if (text.length <= SP_LAST_LINE_MIN * 2) return <>{withWordsKept(text, keepTogether)}</>;
+  if (text.length <= LAST_LINE_MIN * 2) return <>{withWordsKept(text, keepTogether)}</>;
 
   const tailStart = findTailStart(text);
   const lastLineStart = Math.max(
     tailStart,
-    moveOutOfWords(text, text.length - SP_LAST_LINE_MIN, keepTogether),
+    moveOutOfWords(text, text.length - LAST_LINE_MIN, keepTogether),
   );
-  const lastLine = <span className="max-md:whitespace-nowrap">{text.slice(lastLineStart)}</span>;
+  const lastLine = <span className="whitespace-nowrap">{text.slice(lastLineStart)}</span>;
 
   if (tailStart <= 0) {
     return (

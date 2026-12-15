@@ -16,8 +16,7 @@ const introParagraphs = [
 ];
 
 const bodyTextClass = `
-  [--fs:14]
-  md:[--fs:13]
+  [--fs:15]
   text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
   leading-[2] tracking-[0.02em] text-copy
 `;
@@ -70,7 +69,7 @@ export function AboutSection() {
             </h2>
             <p
               className="
-                [--fs:12] [--top:16]
+                [--fs:13] [--top:16]
                 md:[--top:30]
                 mt-[calc(var(--top)*var(--space-unit))]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
@@ -99,7 +98,7 @@ export function AboutSection() {
               as="p"
               delay={0.3}
               className="
-                [--fs:11]
+                [--fs:12]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                 leading-[1.8] tracking-[0.02em] text-copy
               "
@@ -146,8 +145,8 @@ export function AboutSection() {
             </h3>
             <p
               className="
-                [--fs:14] [--top:14]
-                md:[--fs:13] md:[--top:22]
+                [--fs:15] [--top:14]
+                md:[--top:22]
                 mt-[calc(var(--top)*var(--space-unit))]
                 text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                 leading-[1.9] tracking-[0.02em] text-copy
@@ -219,7 +218,7 @@ export function AboutSection() {
               as="p"
               delay={0.5}
               className="
-                [--fs:11] [--top:16]
+                [--fs:12] [--top:16]
                 md:[--top:20]
                 mt-[calc(var(--top)*var(--space-unit))]
                 text-right

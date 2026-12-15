@@ -80,7 +80,7 @@ export function FaqSection() {
           <h2
             className="
               [--fs:22] [--top:12]
-              md:[--fs:21] md:[--top:16]
+              md:[--fs:22] md:[--top:16]
               mt-[calc(var(--top)*var(--space-unit))]
               font-serif text-balance [word-break:auto-phrase]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
@@ -91,15 +91,15 @@ export function FaqSection() {
           </h2>
           <p
             className="
-              [--fs:14] [--top:14] [--w:350]
-              md:[--fs:13] md:[--top:23] md:[--w:330]
+              [--fs:15] [--top:14] [--w:350]
+              md:[--top:23] md:[--w:330]
               mt-[calc(var(--top)*var(--space-unit))]
               w-full max-w-[calc(var(--w)*var(--unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-              leading-[2.1] tracking-[0.02em] text-copy
+              leading-[2] tracking-[0.02em] text-copy
             "
           >
-            <Phrases items={["こちらにないご質問も、", "電話・メールで", "お気軽にお聞かせください。"]} />
+            <Phrases items={["こちらにないご質問も、", "電話・メールで", "お気軽に", "お聞かせください。"]} />
           </p>
         </FadeIn>
 
@@ -133,7 +133,7 @@ export function FaqSection() {
                   <span
                     className="
                       [--fs:15]
-                      md:[--fs:14]
+                      md:[--fs:16]
                       min-w-0 flex-1
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                       leading-[1.6] tracking-[0.02em] text-ink [word-break:auto-phrase]
@@ -160,8 +160,8 @@ export function FaqSection() {
                 </summary>
                 <p
                   className="
-                    [--fs:14] [--left:28] [--bottom:22]
-                    md:[--fs:13] md:[--left:29] md:[--bottom:27]
+                    [--fs:15] [--left:28] [--bottom:22]
+                    md:[--left:29] md:[--bottom:27]
                     ml-[calc(var(--left)*var(--space-unit))]
                     pb-[calc(var(--bottom)*var(--space-unit))]
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]

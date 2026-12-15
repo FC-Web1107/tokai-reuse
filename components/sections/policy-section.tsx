@@ -80,11 +80,9 @@ export function PolicySection() {
             as="p"
             delay={0.15}
             className="
-              [--fs:14]
-              md:[--fs:13]
+              [--fs:15]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
               leading-[2] tracking-[0.02em] text-copy
-              md:leading-[2.25]
             "
           >
             <KeepTail text="お客様のお話を伺い、査定の内容を丁寧にお伝えする。当たり前のことを、一つずつ誠実に。ご納得いただけるお取引を大切にします。" />
@@ -157,12 +155,11 @@ export function PolicySection() {
                 </h3>
                 <p
                   className="
-                    [--fs:14] [--top:14]
-                    md:[--fs:12.5] md:[--top:19]
+                    [--fs:15] [--top:14]
+                    md:[--fs:14] md:[--top:19]
                     mt-[calc(var(--top)*var(--space-unit))]
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                     leading-[2] tracking-[0.03em] text-copy
-                    md:leading-[2.05]
                   "
                 >
                   <KeepTail text={policy.text} />

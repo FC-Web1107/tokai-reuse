@@ -71,7 +71,7 @@ export function MessageSection() {
               />
               <p
                 className="
-                  [--fs:10.5]
+                  [--fs:11]
                   text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                   uppercase leading-[1.5] tracking-[0.12em] text-gold-dark
                 "
@@ -123,11 +123,9 @@ export function MessageSection() {
                     as="p"
                     delay={0.08 * index}
                     className="
-                      [--fs:14]
-                      md:[--fs:13]
+                      [--fs:15]
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                       leading-[2] tracking-[0.02em] text-copy md:[word-break:auto-phrase]
-                      md:leading-[2.1]
                     "
                   >
                     <KeepTail text={paragraph} keepTogether={["松本由香里"]} />
@@ -148,7 +146,7 @@ export function MessageSection() {
               >
                 <p
                   className="
-                    [--fs:11]
+                    [--fs:12]
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                     leading-[1.6] tracking-[0.04em] text-copy
                   "

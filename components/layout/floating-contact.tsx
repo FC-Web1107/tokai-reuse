@@ -22,7 +22,7 @@ export function FloatingContact() {
       <a
         href="tel:0586502840"
         className="
-          [--px:8] [--py:14] [--fs:12]
+          [--px:8] [--py:14] [--fs:13]
           px-[calc(var(--px)*var(--space-unit))]
           py-[calc(var(--py)*var(--space-unit))]
           text-center
@@ -35,7 +35,7 @@ export function FloatingContact() {
       <Link
         href="#contact"
         className="
-          [--px:8] [--py:14] [--fs:12]
+          [--px:8] [--py:14] [--fs:13]
           px-[calc(var(--px)*var(--space-unit))]
           py-[calc(var(--py)*var(--space-unit))]
           bg-[#97773f]

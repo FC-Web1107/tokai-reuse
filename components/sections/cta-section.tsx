@@ -14,8 +14,8 @@ export function CtaSection() {
     <section className="w-full border-y border-[#e3e0d7] bg-cream">
       <div
         className="
-          [--px:20] [--py:32] [--gap:20]
-          md:[--px:50] md:[--py:32] md:[--gap:40]
+          [--px:20] [--py:40] [--gap:20]
+          md:[--px:50] md:[--py:44] md:[--gap:40]
           mx-auto flex w-full max-w-[1280px] flex-col
           gap-[calc(var(--gap)*var(--space-unit))]
           px-[calc(var(--px)*var(--space-unit))]
@@ -40,7 +40,7 @@ export function CtaSection() {
           </h2>
           <p
             className="
-              [--fs:12] [--top:10]
+              [--fs:14] [--top:10]
               md:[--top:12]
               mt-[calc(var(--top)*var(--space-unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]

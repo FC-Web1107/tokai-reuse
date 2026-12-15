@@ -95,11 +95,11 @@ export function FlowSection() {
             as="p"
             delay={0.1}
             className="
-              [--fs:14] [--top:16]
-              md:[--fs:13] md:[--top:21]
+              [--fs:15] [--top:16]
+              md:[--top:21]
               mt-[calc(var(--top)*var(--space-unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-              leading-[2.1] tracking-[0.02em] text-copy
+              leading-[2] tracking-[0.02em] text-copy
             "
           >
             <KeepTail text="売るかどうかを決める前に、まずはお話から。ご予約の際に、品物の内容やご希望を伺います。" />
@@ -143,8 +143,7 @@ export function FlowSection() {
                   </dt>
                   <dd
                     className="
-                      [--fs:13] [--top:6]
-                      md:[--fs:12]
+                      [--fs:14] [--top:6]
                       mt-[calc(var(--top)*var(--space-unit))]
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                       leading-[1.9] tracking-[0.02em] text-copy
@@ -197,12 +196,11 @@ export function FlowSection() {
                 </h3>
                 <p
                   className="
-                    [--fs:14] [--top:10]
-                    md:[--fs:13] md:[--top:16]
+                    [--fs:15] [--top:10]
+                    md:[--top:16]
                     mt-[calc(var(--top)*var(--space-unit))]
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                     leading-[2] tracking-[0.02em] text-copy
-                    md:leading-[2.05]
                   "
                 >
                   <KeepTail text={step.text} />

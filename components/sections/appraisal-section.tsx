@@ -83,7 +83,7 @@ export function AppraisalSection() {
                 <div className="flex min-w-0 flex-col">
                   <p
                     className="
-                      [--fs:10]
+                      [--fs:11]
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                       uppercase leading-[1.5] tracking-[0.15em] text-gold
                     "
@@ -144,12 +144,11 @@ export function AppraisalSection() {
             as="p"
             delay={0.1}
             className="
-              [--fs:14] [--top:20]
-              md:[--fs:13] md:[--top:30]
+              [--fs:15] [--top:20]
+              md:[--top:30]
               mt-[calc(var(--top)*var(--space-unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
               leading-[2] tracking-[0.02em] text-copy
-              md:leading-[2.2]
             "
           >
             <KeepTail text="ご自宅に眠る時計から、暮らしの小さなお品物まで。素材や状態を確認し、査定内容をわかりやすくお伝えします。" />
@@ -158,7 +157,7 @@ export function AppraisalSection() {
             as="p"
             delay={0.2}
             className="
-              [--fs:12] [--top:18]
+              [--fs:13] [--top:18]
               md:[--top:24]
               mt-[calc(var(--top)*var(--space-unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]

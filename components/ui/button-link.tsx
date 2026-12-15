@@ -44,7 +44,7 @@ export function ButtonLink({
 }: ButtonLinkProps) {
   const classes = cn(
     `
-      [--py:16] [--fs:13]
+      [--py:16] [--fs:14]
       inline-flex items-center justify-center
       px-[calc(var(--px)*var(--space-unit))]
       py-[calc(var(--py)*var(--space-unit))]

@@ -26,8 +26,8 @@ export function SectionLabel({ children, tone = "gold", className }: SectionLabe
     <p
       className={cn(
         `
-          [--fs:10.5]
-          md:[--fs:11]
+          [--fs:11]
+          md:[--fs:12]
           text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
           uppercase leading-[1.5] tracking-[0.18em]
         `,

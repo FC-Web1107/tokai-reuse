@@ -164,8 +164,8 @@ export function ItemsSection() {
             as="p"
             delay={0.15}
             className="
-              [--fs:14] [--w:350]
-              md:[--fs:13] md:[--w:345]
+              [--fs:15] [--w:350]
+              md:[--w:345]
               w-full max-w-[calc(var(--w)*var(--unit))]
               text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
               leading-[2] tracking-[0.02em] text-white/75
@@ -237,7 +237,7 @@ export function ItemsSection() {
                     <FadeIn className="flex flex-col">
                       <p
                         className="
-                          [--fs:11]
+                          [--fs:12]
                           text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                           uppercase leading-[1.5] tracking-[0.1em] text-gold-dark
                         "
@@ -270,7 +270,7 @@ export function ItemsSection() {
                           <li
                             key={tag}
                             className="
-                              [--px:8] [--py:5] [--fs:10.5]
+                              [--px:8] [--py:5] [--fs:12]
                               px-[calc(var(--px)*var(--space-unit))]
                               py-[calc(var(--py)*var(--space-unit))]
                               bg-beige
@@ -288,10 +288,9 @@ export function ItemsSection() {
                       as="p"
                       delay={0.1}
                       className="
-                        [--fs:13]
-                        md:[--fs:12]
+                        [--fs:14]
                         text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                        leading-[2.05] tracking-[0.02em] text-copy
+                        leading-[2] tracking-[0.02em] text-copy
                       "
                     >
                       <KeepTail text={item.text} />
@@ -366,11 +365,11 @@ export function ItemsSection() {
         <FadeIn
           as="p"
           className="
-            [--fs:11] [--top:22]
+            [--fs:12] [--top:22]
             md:[--top:25]
             mt-[calc(var(--top)*var(--space-unit))]
             text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-            leading-[2.05] tracking-[0.02em] text-white/60
+            leading-[2] tracking-[0.02em] text-white/60
           "
         >
           <KeepTail text="掲載画像は取扱品目を伝えるイメージです。実際の買取実績・在庫ではありません。品目・状態・需要等によって買取できない場合があります。小型家具は状態・搬出条件を確認します。大型品は専門業者をご案内できる場合があります。お酒は取り扱っておりません。" />

@@ -117,7 +117,7 @@ export function SiteHeader() {
                   <Link
                     href={item.href}
                     className="
-                      [--fs:11.5]
+                      [--fs:13]
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                       leading-[1.6] tracking-[0.04em] text-ink whitespace-nowrap
                       transition-opacity duration-300 hover:opacity-60
@@ -148,7 +148,7 @@ export function SiteHeader() {
                   </span>
                   <span
                     className="
-                      [--fs:9.5]
+                      [--fs:11]
                       text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
                       leading-[1.4] tracking-[0.04em] text-copy
                     "
@@ -162,7 +162,7 @@ export function SiteHeader() {
                 <Link
                   href={contactHref}
                   className="
-                    [--px:14] [--py:13] [--fs:11.5]
+                    [--px:14] [--py:13] [--fs:13]
                     inline-flex items-center justify-center
                     px-[calc(var(--px)*var(--space-unit))]
                     py-[calc(var(--py)*var(--space-unit))]
@@ -252,7 +252,7 @@ export function SiteHeader() {
                   href={item.href}
                   onClick={closeMenu}
                   className="
-                    [--py:16] [--fs:15]
+                    [--py:16] [--fs:16]
                     block
                     py-[calc(var(--py)*var(--space-unit))]
                     text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
@@ -268,7 +268,7 @@ export function SiteHeader() {
                 href={contactHref}
                 onClick={closeMenu}
                 className="
-                  [--py:16] [--fs:15]
+                  [--py:16] [--fs:16]
                   flex w-full items-center justify-center
                   py-[calc(var(--py)*var(--space-unit))]
                   bg-navy-light
@@ -287,8 +287,8 @@ export function SiteHeader() {
       <div className="w-full bg-beige">
         <p
           className="
-            [--px:20] [--py:12] [--fs:12]
-            md:[--px:50] md:[--py:14] md:[--fs:11.5]
+            [--px:20] [--py:12] [--fs:13]
+            md:[--px:50] md:[--py:14]
             mx-auto w-full max-w-[1280px]
             px-[calc(var(--px)*var(--space-unit))]
             py-[calc(var(--py)*var(--space-unit))]
