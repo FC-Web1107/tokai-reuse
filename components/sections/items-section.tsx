@@ -11,7 +11,8 @@ import { asset } from "@/lib/utils";
     以前は横スライダーだったが、すべての品目が最初から見えるよう一覧にした
   - 同じ段のカードは高さをそろえる（grid の既定の stretch ＋ カード内を flex で伸ばす）
   - カード画像は仮画像（IMG-02〜07・AI生成）。正式写真を受領したら public/main/items/ の同名ファイルを差し替える
-  - imageClass：写真ごとの拡大・位置の調整。貴金属・ジュエリーは被写体が小さいため、指輪を中心に拡大している
+  - カード画像は、その品目で相談できるものが一目で分かるよう、代表的な品を並べた写真にしている
+  - imageClass：写真ごとの拡大・位置の調整が必要なときに指定する（現在は指定なし）
   - 一覧の下に、注意事項（内容ごとに箇条書き）と「載っていないお品物」の相談ボタンを置く
 */
 
@@ -35,9 +36,7 @@ const items: Item[] = [
     text: "金・プラチナ・指輪・ネックレスなど。片方だけのピアスや、切れたアクセサリーもご相談ください。",
     // TODO: 仮画像（IMG-02〜07・AI生成）。正式写真に差し替える
     image: "/main/items/items-jewelry.webp",
-    alt: "指輪とネックレスのイメージ写真",
-    // 指輪とネックレスが見えるよう、指輪の位置を基点に135%へ拡大
-    imageClass: "origin-[58%_52%] scale-[1.35]",
+    alt: "金の指輪、ネックレス、真珠、金貨、インゴットなどを並べたイメージ写真",
   },
   {
     id: "watches",
@@ -46,7 +45,7 @@ const items: Item[] = [
     tags: ["ロレックス", "オメガ", "カルティエ", "ほか"],
     text: "腕時計・機械式時計など。動かないものや、箱・保証書がないものもご相談ください。掲載以外のブランドも拝見します。",
     image: "/main/items/items-watches.webp",
-    alt: "腕時計のイメージ写真",
+    alt: "腕時計、懐中時計、時計の箱と保証書を並べたイメージ写真",
   },
   {
     id: "brand-goods",
@@ -55,7 +54,7 @@ const items: Item[] = [
     tags: ["ルイ・ヴィトン", "シャネル", "エルメス", "ほか"],
     text: "バッグ・財布・革小物・アクセサリーなど。長く使ったものや、傷・汚れが気になるものもご相談ください。",
     image: "/main/items/items-brand-goods.webp",
-    alt: "革のバッグと財布のイメージ写真",
+    alt: "革のバッグ、財布、スカーフ、ベルト、保存袋と箱を並べたイメージ写真",
   },
   {
     id: "art-antiques",
@@ -64,7 +63,7 @@ const items: Item[] = [
     tags: [],
     text: "絵画・茶道具・陶磁器・掛軸など。作者や年代が不明なものや、ご家族から受け継いだお品物もご相談ください。",
     image: "/main/items/items-art-antiques.webp",
-    alt: "花瓶と漆器のイメージ写真",
+    alt: "染付の花瓶、掛け軸、鉄瓶、漆器、茶碗、額入りの絵を並べたイメージ写真",
   },
   {
     id: "hobbies",
@@ -73,7 +72,7 @@ const items: Item[] = [
     tags: [],
     text: "御在位記念金貨・記念硬貨・切手・ミニカー・鉄道模型・フィギュア・カメラなど。大切に集めたコレクションも、まとめてご相談いただけます。",
     image: "/main/items/items-collection.webp",
-    alt: "フィルムカメラと古銭のイメージ写真",
+    alt: "フィルムカメラ、古銭、切手帳、ブリキのおもちゃ、万年筆、鉄道模型を並べたイメージ写真",
   },
   {
     id: "home-living",
@@ -82,7 +81,7 @@ const items: Item[] = [
     tags: [],
     text: "カップ・皿・陶磁器、炊飯器・コーヒーメーカー・電気ケトル、照明など。家具もご相談ください。家電・家具は状態を確認します。",
     image: "/main/items/items-household.webp",
-    alt: "食器と小さなテーブルのイメージ写真",
+    alt: "カップ、皿、急須、炊飯器、コーヒーメーカー、電気ケトル、卓上ライトを並べたイメージ写真",
   },
 ];
 
@@ -176,8 +175,8 @@ export function ItemsSection() {
                   <Image
                     src={asset(item.image)}
                     alt={item.alt}
-                    width={960}
-                    height={717}
+                    width={1152}
+                    height={864}
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                     className={`h-full w-full object-cover ${item.imageClass ?? ""}`}
                   />
