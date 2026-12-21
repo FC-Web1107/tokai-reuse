@@ -5,12 +5,12 @@
     URL を入れると、ファーストビュー・お問い合わせ・画面下の固定ボタン・案内文が自動で切り替わる
 */
 
-// TODO: 公式LINEの友だち追加URL（例：https://lin.ee/xxxx）。クライアントから受領したら設定する
-const LINE_URL: string = "";
+// 公式LINEの友だち追加URL（メインのお問い合わせ先）
+const LINE_URL: string = "https://line.me/R/ti/p/%40976cwlca";
 // TODO: InstagramのプロフィールURL（例：https://www.instagram.com/アカウント名/）。受領したら設定する
 const INSTAGRAM_URL: string = "";
-// TODO: Instagram連携APIのURL。アカウントが決まったら設定する（空のあいだはサイト内の写真を表示）
-const INSTAGRAM_API_URL: string = "";
+// Instagram連携APIのURL（コラム欄に投稿を表示する。取得できないときはサイト内の写真を表示）
+const INSTAGRAM_API_URL: string = "https://admin.five-cluv.co.jp/api/external/instagram/bc46869f-be06-476d-8a6a-887b5ec1ea39";
 
 const PHONE_NUMBER = "0586-50-2840";
 const MAIL_ADDRESS = "info@tokai-reuse.jp";

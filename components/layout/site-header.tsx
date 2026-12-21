@@ -3,16 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Phrases } from "@/components/ui/phrase-text";
 import { siteConfig } from "@/lib/site-config";
 import { asset } from "@/lib/utils";
 
 /*
-  ヘッダー＋お知らせ帯
+  ヘッダー
   - PC（lg以上）：ロゴ・ナビゲーション・お問い合わせボタンを横並び
   - SP・タブレット（lg未満）：ナビゲーションが収まらないため、メニューボタンで開閉する
     （SPデザインがないため独自設計。SPデザイン受領後に差し替える）
-  - 元サイトに合わせ、ヘッダーはスクロールしても画面上部に固定（sticky）。お知らせ帯は固定しない
+  - 元サイトに合わせ、ヘッダーはスクロールしても画面上部に固定（sticky）
 */
 
 // 並びはページの並び（探す人が多い順）と揃える
@@ -282,25 +281,6 @@ export function SiteHeader() {
           </ul>
         </nav>
       </header>
-
-      {/* お知らせ帯 */}
-      <div className="w-full bg-beige">
-        <p
-          className="
-            [--px:20] [--py:12] [--fs:14]
-            md:[--px:50] md:[--py:14] md:[--fs:15]
-            mx-auto w-full max-w-[1280px]
-            px-[calc(var(--px)*var(--space-unit))]
-            py-[calc(var(--py)*var(--space-unit))]
-            text-center
-            text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-            leading-[1.6] tracking-[0.02em] text-ink
-          "
-        >
-          {/* TODO: お知らせの文言はクライアント確認用の文案。確定したら差し替える */}
-          <Phrases items={["古物商許可を取得し、", "出張買取の受付を開始しました。"]} />
-        </p>
-      </div>
     </>
   );
 }

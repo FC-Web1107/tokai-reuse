@@ -147,28 +147,9 @@ export function ContactSection() {
             ${hasLine ? "[--w:1080] lg:grid-cols-3" : "[--w:860] md:grid-cols-2"}
           `}
         >
-          {/* 電話 */}
-          <FadeIn as="li" className="flex">
-            <a href={siteConfig.phoneHref} className={boxClass}>
-              <span className={boxLabelClass}>お電話でのご相談</span>
-              <span
-                className="
-                  [--fs:28]
-                  md:[--fs:32]
-                  font-serif
-                  text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
-                  font-medium leading-[1.4] tracking-[0.04em] whitespace-nowrap
-                "
-              >
-                {siteConfig.phoneNumber}
-              </span>
-              <span className={boxNoteClass}>受付時間 {siteConfig.receptionHours}</span>
-            </a>
-          </FadeIn>
-
-          {/* LINE（URLが設定されているときだけ表示） */}
+          {/* LINE（メインのお問い合わせ先のため先頭に置く。URLが設定されているときだけ表示） */}
           {hasLine && (
-            <FadeIn as="li" delay={0.1} className="flex">
+            <FadeIn as="li" className="flex">
               <a
                 href={siteConfig.lineUrl}
                 target="_blank"
@@ -204,10 +185,31 @@ export function ContactSection() {
                   />
                   LINEで相談する
                 </span>
-                <span className={boxNoteClass}>友だち追加のうえ、メッセージをお送りください</span>
+                <span className={boxNoteClass}>
+                  <Phrases items={["友だち追加のうえ、", "メッセージをお送りください"]} />
+                </span>
               </a>
             </FadeIn>
           )}
+
+          {/* 電話 */}
+          <FadeIn as="li" delay={0.1} className="flex">
+            <a href={siteConfig.phoneHref} className={boxClass}>
+              <span className={boxLabelClass}>お電話でのご相談</span>
+              <span
+                className="
+                  [--fs:28]
+                  md:[--fs:32]
+                  font-serif
+                  text-[max(min(calc(var(--fs-min)*1px),calc(var(--fs)*1px)),calc(var(--fs)*var(--unit)))]
+                  font-medium leading-[1.4] tracking-[0.04em] whitespace-nowrap
+                "
+              >
+                {siteConfig.phoneNumber}
+              </span>
+              <span className={boxNoteClass}>受付時間 {siteConfig.receptionHours}</span>
+            </a>
+          </FadeIn>
 
           {/* メール */}
           <FadeIn as="li" delay={0.2} className="flex">

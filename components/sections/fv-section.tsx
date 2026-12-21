@@ -12,7 +12,7 @@ import { asset } from "@/lib/utils";
   - 背景写真のパスは asset() を通す（サブディレクトリ配信でも表示されるようにするため。CSSの url() に直接書かない）
     写真 → グラデーション → 文字 の順に、Gridの同一セルへ重ねている
   - 冒頭の1画面で「何の店か（一宮市の出張買取）」「電話番号と受付時間」「安心材料（古物商許可・無理な買取をしない・費用）」がわかるようにする
-  - ボタンは「電話」と「LINE」。LINEのURLが未設定のあいだは「電話」と「メール」にする（lib/site-config.ts）
+  - ボタンは「LINE」（メインのお問い合わせ先）と「電話」。LINEのURLが未設定のあいだは「電話」と「メール」にする（lib/site-config.ts）
   - 下部の帯（安心材料の3点）もこのセクションに含める
 */
 
@@ -140,17 +140,25 @@ export function FvSection() {
               sm:w-auto sm:flex-row
             "
           >
-            <ButtonLink href={siteConfig.phoneHref} variant="gold">
-              電話で相談する
-            </ButtonLink>
+            {/* LINE がメインのお問い合わせ先。URLが未設定のあいだは電話とメールにする */}
             {hasLine ? (
-              <ButtonLink href={siteConfig.lineUrl} variant="outlineLight">
-                LINEで相談する
-              </ButtonLink>
+              <>
+                <ButtonLink href={siteConfig.lineUrl} variant="gold">
+                  LINEで相談する
+                </ButtonLink>
+                <ButtonLink href={siteConfig.phoneHref} variant="outlineLight">
+                  電話で相談する
+                </ButtonLink>
+              </>
             ) : (
-              <ButtonLink href={siteConfig.mailHref} variant="outlineLight">
-                メールで相談する
-              </ButtonLink>
+              <>
+                <ButtonLink href={siteConfig.phoneHref} variant="gold">
+                  電話で相談する
+                </ButtonLink>
+                <ButtonLink href={siteConfig.mailHref} variant="outlineLight">
+                  メールで相談する
+                </ButtonLink>
+              </>
             )}
           </FadeIn>
 
